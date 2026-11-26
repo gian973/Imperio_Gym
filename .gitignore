@@ -1,0 +1,9 @@
+target/
+.tools/
+.env
+data/
+reference/
+node_modules/
+test-results/
+*.log
+.idea/

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "name": "active-account-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "active-account-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "renewal-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "renewal-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "request-submitted-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "request-submitted-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "freeze-error-mobile",
+      "viewport": 390,
+      "width": 390
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "Cuenta con membresía activa",
+    "Renovación pendiente sin prórroga",
+    "Congelamiento enviado y persistido",
+    "Solapamiento rechazado sin duplicado",
+    "Sin desbordamiento horizontal"
+  ]
+}

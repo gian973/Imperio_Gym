@@ -1,0 +1,8 @@
+{
+  "health": 200,
+  "missingPlan": 404,
+  "oversizedUpload": 413,
+  "registration": true,
+  "login": true,
+  "localAssets": true
+}

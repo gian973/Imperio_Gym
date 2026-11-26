@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Entrena con propósito')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1">
+      <section class="hero" id="inicio">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">FUERZA · ENERGÍA · COMUNIDAD</span>
+            <h1>Entrena con propósito.<br /><em>Supera tus límites.</em></h1>
+            <p>
+              Instalaciones completas, entrenadores preparados y planes claros. Todo lo que
+              necesitas para avanzar, ahora también desde tu portal.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#planes">Ver planes</a
+              ><a class="btn btn-secondary" href="/cuenta">Ya soy socio</a>
+            </div>
+            <div class="hero-proof">
+              <div><b>3</b><span>Sedes en Lima</span></div>
+              <div><b>6:00–23:00</b><span>Horario de atención</span></div>
+              <div><b>Tu portal</b><span>Gestión en línea</span></div>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              alt="Zona de pesas de un gimnasio moderno"
+              src="/images/gym.jpg"
+              fetchpriority="high"
+            />
+            <div class="hero-card">
+              <span>HOY</span><b>Es un buen día<br />para empezar.</b>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="plans-section" id="planes">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MEMBRESÍAS</span>
+            <h2>Elige el ritmo que va contigo</h2>
+          </div>
+          <p>
+            Compara duración, precio total y beneficios. Selecciona tu plan y registra tu interés.
+            <span th:if="${paymentReady}"
+              >Paga con Mercado Pago y activa tu membresía cuando se confirme la acreditación.</span
+            >
+            <span th:unless="${paymentReady}"
+              >Los pagos en línea están pendientes de configuración.</span
+            >
+          </p>
+        </div>
+        <div class="plan-grid">
+          <th:block th:each="plan : ${plans}"
+            ><article th:replace="~{fragments :: plan(${plan},false)}"></article
+          ></th:block>
+        </div>
+      </section>
+      <section class="services" id="servicios">
+        <div>
+          <span class="eyebrow">TODO EN UN SOLO LUGAR</span>
+          <h2>Entrenamiento sin distracciones</h2>
+          <p>
+            Espacios diseñados para que cada sesión cuente, desde fuerza y cardio hasta clases
+            dirigidas.
+          </p>
+        </div>
+        <div class="service-list">
+          <article>
+            <span>01</span>
+            <h3>Musculación</h3>
+            <p>Equipamiento completo para una progresión segura.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Clases grupales</h3>
+            <p>Sesiones guiadas para entrenar con energía.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Acompañamiento</h3>
+            <p>Orientación de entrenadores en sala.</p>
+          </article>
+        </div>
+      </section>
+      <section class="locations" id="sedes">
+        <div>
+          <span class="eyebrow">NUESTRAS SEDES</span>
+          <h2>Tu entrenamiento, más cerca</h2>
+        </div>
+        <div class="location-grid">
+          <article th:each="location : ${ {'San Miguel','Pueblo Libre','Magdalena'} }">
+            <span>LIMA</span>
+            <h3 th:text="${location}"></h3>
+            <p>Lunes a domingo · 6:00 a 23:00</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

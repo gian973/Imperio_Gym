@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Perfil del coach')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('coaches')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">EQUIPO</span>
+            <h1>Perfil del coach</h1>
+            <p>La cuenta del coach tendrá acceso a su agenda y disponibilidad.</p>
+          </div>
+        </div>
+        <section class="panel admin-form">
+          <h2 th:text="${editing ? 'Editar coach' : 'Crear coach'}"></h2>
+          <form
+            th:action="${editing ? '/admin/coaches/' + coachId + '/editar' : '/admin/coaches'}"
+            method="post"
+            th:object="${coachForm}"
+            data-live-validation
+          >
+            <div class="error-summary" role="alert" tabindex="-1" th:if="${#fields.hasAnyErrors()}">
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="field">
+              <label for="name">Nombre completo</label
+              ><input
+                th:field="*{name}"
+                type="text"
+                required
+                maxlength="100"
+                autocomplete="name"
+                aria-describedby="name-error"
+                th:attr="aria-invalid=${#fields.hasErrors('name')}"
+              />
+              <p id="name-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+              </p>
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico</label
+              ><input
+                th:field="*{email}"
+                type="email"
+                required
+                maxlength="254"
+                autocomplete="username"
+                aria-describedby="email-error"
+                th:attr="aria-invalid=${#fields.hasErrors('email')}"
+              />
+              <p id="email-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+              </p>
+            </div>
+            <div class="field">
+              <label for="phone">Teléfono</label
+              ><input
+                th:field="*{phone}"
+                type="tel"
+                maxlength="20"
+                aria-describedby="phone-error"
+                th:attr="aria-invalid=${#fields.hasErrors('phone')}"
+              />
+              <p id="phone-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+              </p>
+            </div>
+            <div class="field">
+              <label for="specialty">Especialidad</label
+              ><input
+                th:field="*{specialty}"
+                type="text"
+                required
+                maxlength="120"
+                aria-describedby="specialty-error"
+                th:attr="aria-invalid=${#fields.hasErrors('specialty')}"
+              />
+              <p id="specialty-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('specialty')}" th:errors="*{specialty}"></span>
+              </p>
+            </div>
+            <div th:if="${!editing}"><div th:replace="~{fragments :: passwordFields}"></div></div>
+            <label class="check-row" th:if="${editing}"
+              ><input th:field="*{enabled}" type="checkbox" />Cuenta activa</label
+            >
+            <p data-form-status class="field-error form-validation-status" aria-live="polite"></p>
+            <div class="table-actions">
+              <button class="btn btn-primary" type="submit">Guardar coach</button
+              ><a class="btn btn-secondary" href="/admin/coaches">Volver al equipo</a>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

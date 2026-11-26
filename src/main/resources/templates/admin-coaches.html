@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Coaches')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('coaches')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">EQUIPO IMPERIO</span>
+            <h1>Coaches</h1>
+            <p>
+              Administra perfiles y disponibilidad. Las clases y reservas conservan su historial.
+            </p>
+          </div>
+        </div>
+        <p><a class="btn btn-primary" href="/admin/coaches/nuevo">Crear coach</a></p>
+        <section class="panel">
+          <p th:if="${#lists.isEmpty(coaches)}">
+            Aún no hay coaches. Crea el primer perfil para empezar.
+          </p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(coaches)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Coach</th>
+                  <th>Contacto</th>
+                  <th>Especialidad</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="c : ${coaches}">
+                  <td th:text="${c.name}"></td>
+                  <td>
+                    <span th:text="${c.email}"></span><br /><small th:text="${c.phone}"></small>
+                  </td>
+                  <td th:text="${c.specialty}"></td>
+                  <td th:text="${c.enabled ? 'Activo' : 'Desactivado'}"></td>
+                  <td>
+                    <div class="table-actions">
+                      <a
+                        class="btn btn-secondary"
+                        th:href="@{/admin/coaches/{id}/editar(id=${c.id})}"
+                        >Editar</a
+                      ><a
+                        class="btn btn-secondary"
+                        th:href="@{/gestion/coaches/{id}/disponibilidad(id=${c.id})}"
+                        >Disponibilidad</a
+                      >
+                      <form
+                        th:action="@{/admin/coaches/{id}/eliminar(id=${c.id})}"
+                        method="post"
+                        data-confirm="¿Eliminar este coach del equipo? Se bloqueará su acceso y se conservará su historial."
+                      >
+                        <button class="btn btn-secondary danger-action" type="submit">
+                          Eliminar
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

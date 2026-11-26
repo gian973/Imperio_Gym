@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Preferencias')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: portalNav('preferencias')}"></div>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="narrow-content">
+          <div class="page-title">
+            <div>
+              <span class="eyebrow">PREFERENCIAS</span>
+              <h1>Recordatorios de vencimiento</h1>
+              <p>WhatsApp es un apoyo opcional. Todas las gestiones continúan dentro del portal.</p>
+            </div>
+          </div>
+          <form
+            class="preferences-card"
+            th:action="@{/preferencias}"
+            method="post"
+            th:object="${preferences}"
+          >
+            <div
+              id="form-errors"
+              class="error-summary"
+              role="alert"
+              tabindex="-1"
+              th:if="${#fields.hasAnyErrors()}"
+            >
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <h2>Recordatorios por WhatsApp</h2>
+            <label class="check-row"
+              ><input th:field="*{whatsapp}" type="checkbox" />Quiero recibir recordatorios cuando
+              la integración está disponible</label
+            ><label class="field"
+              >Número de WhatsApp<input
+                th:field="*{phone}"
+                th:attr="aria-invalid=${#fields.hasErrors('phone')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
+                type="tel"
+                placeholder="+51987654321"
+                maxlength="20"
+                aria-describedby="phone-hint"
+            /></label>
+            <p class="field-hint" id="phone-hint">Formato: +51 seguido de 9 dígitos.</p>
+            <fieldset>
+              <legend>¿Cuándo quieres recibirlos?</legend>
+              <label class="check-row"
+                ><input th:field="*{notice7}" type="checkbox" />7 días antes</label
+              ><label class="check-row"
+                ><input th:field="*{notice1}" type="checkbox" />1 día antes</label
+              >
+            </fieldset>
+            <div class="integration-note">
+              <p>
+                <b>Pendiente de integración con WhatsApp.</b> Puedes guardar tus preferencias, pero
+                todavía no se envían mensajes ni se programan recordatorios.
+              </p>
+            </div>
+            <button class="btn btn-primary full" type="submit">Guardar preferencias</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

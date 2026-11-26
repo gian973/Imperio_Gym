@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Clases con coaches')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('clases')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">ENTRENA ACOMPAÑADO</span>
+            <h1>Clases con coaches</h1>
+            <p>
+              Reserva con tu membresía activa. La fecha de la clase debe estar dentro de su
+              vigencia.
+            </p>
+          </div>
+        </div>
+        <p><a href="/renovar" class="btn btn-secondary">Ver mi membresía y renovar</a></p>
+        <div class="empty-state" th:if="${#lists.isEmpty(classes)}">
+          Todavía no hay próximas clases publicadas.
+        </div>
+        <div class="admin-grid">
+          <article
+            class="panel class-card"
+            th:each="card : ${classes}"
+            th:with="s=${card.schedule}"
+          >
+            <span class="eyebrow" th:text="${s.room}"></span>
+            <h2 th:text="${s.name}"></h2>
+            <p th:text="${'Coach: ' + s.coach.name}"></p>
+            <p
+              th:text="${#temporals.format(s.date,'dd/MM/yyyy') + ' · ' + #temporals.format(s.horaInicio,'HH:mm') + ' – ' + #temporals.format(s.horaFin,'HH:mm')}"
+            ></p>
+            <strong th:text="${card.remaining + ' cupos disponibles'}"></strong>
+            <p th:if="${card.booked}" class="validation-success">
+              Ya tienes una reserva confirmada.
+            </p>
+            <p th:if="${!card.eligible}">Necesitas una membresía activa que cubra esta fecha.</p>
+            <p th:if="${card.remaining == 0 and !card.booked}">Clase completa.</p>
+            <form
+              th:if="${card.eligible and !card.booked and card.remaining > 0}"
+              th:action="@{/clases/{id}/reservar(id=${s.id})}"
+              method="post"
+            >
+              <button class="btn btn-primary" type="submit">Reservar clase</button>
+            </form>
+          </article>
+        </div>
+        <section class="panel schedule-list">
+          <h2>Mis reservas</h2>
+          <p th:if="${#lists.isEmpty(bookings)}">Todavía no tienes reservas.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Clase</th>
+                  <th>Fecha</th>
+                  <th>Hora</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="b : ${bookings}">
+                  <td th:text="${b.schedule.name}"></td>
+                  <td th:text="${#temporals.format(b.schedule.date,'dd/MM/yyyy')}"></td>
+                  <td th:text="${#temporals.format(b.schedule.horaInicio,'HH:mm')}"></td>
+                  <td th:text="${b.status}"></td>
+                  <td>
+                    <form
+                      th:if="${b.status == 'CONFIRMADA' and (b.schedule.date.isAfter(today) or (b.schedule.date.equals(today) and b.schedule.horaInicio.isAfter(nowTime)))}"
+                      th:action="@{/clases/reservas/{id}/cancelar(id=${b.id})}"
+                      method="post"
+                    >
+                      <button class="btn btn-secondary" type="submit">Cancelar reserva</button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

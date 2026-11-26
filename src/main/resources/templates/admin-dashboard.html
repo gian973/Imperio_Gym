@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Administración')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('admin')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">CENTRO DE GESTIÓN</span>
+            <h1>Administración</h1>
+            <p>Tu equipo, tus clientes y la agenda del gimnasio en un solo lugar.</p>
+          </div>
+        </div>
+        <div class="admin-stats">
+          <article class="panel">
+            <span>Clientes</span><strong th:text="${clientCount}"></strong>
+          </article>
+          <article class="panel">
+            <span>Membresías activas</span><strong th:text="${activeCount}"></strong>
+          </article>
+          <article class="panel">
+            <span>Coaches activos</span><strong th:text="${coachCount}"></strong>
+          </article>
+          <article class="panel">
+            <span>Próximas clases</span><strong th:text="${scheduleCount}"></strong>
+          </article>
+        </div>
+        <div class="admin-grid">
+          <a class="panel admin-link" href="/admin/coaches"
+            ><span class="eyebrow">EQUIPO</span>
+            <h2>Gestionar coaches</h2>
+            <p>Crea perfiles, actualiza sus datos y organiza su disponibilidad.</p>
+            <span>Ver equipo →</span></a
+          >
+          <a class="panel admin-link" href="/gestion/horarios"
+            ><span class="eyebrow">AGENDA</span>
+            <h2>Programar clases</h2>
+            <p>Asigna coach, sala y cupos. El sistema impide cruces de horarios.</p>
+            <span>Abrir agenda →</span></a
+          >
+          <a class="panel admin-link" href="/admin/clientes"
+            ><span class="eyebrow">CLIENTES</span>
+            <h2>Consultar membresías</h2>
+            <p>Busca clientes y revisa su plan, estado y fecha de vencimiento.</p>
+            <span>Ver clientes →</span></a
+          >
+          <a class="panel admin-link" href="/admin/pagos"
+            ><span class="eyebrow">MERCADO PAGO</span>
+            <h2>Seguimiento de pagos</h2>
+            <p>Las membresías se actualizan al verificar pagos acreditados.</p>
+            <span>Ver pagos →</span></a
+          >
+        </div>
+        <div class="integration-note">
+          <strong
+            th:text="${paymentReady ? 'Mercado Pago habilitado' : 'Mercado Pago pendiente de configuración'}"
+          ></strong>
+          <p
+            th:text="${paymentReady ? 'Las notificaciones verificadas actualizan automáticamente las membresías.' : 'Configura las credenciales y la URL pública HTTPS antes de recibir pagos en línea.'}"
+          ></p>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

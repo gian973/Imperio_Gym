@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Disponibilidad')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('disponibilidad')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">DISPONIBILIDAD</span>
+            <h1>Disponibilidad del coach</h1>
+            <p>Registra los bloques en los que se pueden programar clases.</p>
+          </div>
+        </div>
+        <section class="panel">
+          <h2 th:text="${coach.name}"></h2>
+          <p th:text="${coach.specialty}"></p>
+          <form
+            th:action="@{/gestion/coaches/{id}/disponibilidad(id=${coach.id})}"
+            method="post"
+            th:object="${availabilityForm}"
+            data-live-validation
+          >
+            <div class="error-summary" role="alert" tabindex="-1" th:if="${#fields.hasAnyErrors()}">
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="schedule-fields">
+              <div class="field">
+                <label for="date">Fecha</label
+                ><input
+                  th:field="*{date}"
+                  type="date"
+                  required
+                  th:min="${today}"
+                  aria-describedby="date-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('date')}"
+                />
+                <p id="date-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="horaInicio">Disponible desde</label
+                ><input
+                  th:field="*{horaInicio}"
+                  type="time"
+                  required
+                  aria-describedby="horaInicio-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('horaInicio')}"
+                />
+                <p id="horaInicio-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('horaInicio')}" th:errors="*{horaInicio}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="horaFin">Disponible hasta</label
+                ><input
+                  th:field="*{horaFin}"
+                  type="time"
+                  required
+                  aria-describedby="horaFin-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('horaFin')}"
+                />
+                <p id="horaFin-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('horaFin')}" th:errors="*{horaFin}"></span>
+                </p>
+              </div>
+            </div>
+            <p data-form-status class="field-error form-validation-status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary">Agregar disponibilidad</button>
+          </form>
+        </section>
+        <section class="panel schedule-list">
+          <h2>Bloques registrados</h2>
+          <p th:if="${#lists.isEmpty(availability)}">Todavía no hay disponibilidad registrada.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(availability)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Desde</th>
+                  <th>Hasta</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="a : ${availability}">
+                  <td th:text="${#temporals.format(a.date,'dd/MM/yyyy')}"></td>
+                  <td th:text="${#temporals.format(a.horaInicio,'HH:mm')}"></td>
+                  <td th:text="${#temporals.format(a.horaFin,'HH:mm')}"></td>
+                  <td>
+                    <form
+                      th:action="@{/gestion/coaches/{id}/disponibilidad/{block}/eliminar(id=${coach.id},block=${a.id})}"
+                      method="post"
+                    >
+                      <button class="btn btn-secondary" type="submit">Eliminar bloque</button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

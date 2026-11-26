@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Iniciar sesión')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="auth-page">
+          <span class="eyebrow">PORTAL DEL SOCIO</span>
+          <h1>Bienvenido a tu portal</h1>
+          <p>Ingresa para gestionar tu membresía y continuar con tu plan.</p>
+          <div class="selected-plan" th:if="${selected != null}">
+            <span>Tu selección</span><b th:text="${selected.name}"></b
+            ><strong th:text="'S/ ' + ${selected.price}"></strong>
+          </div>
+          <div class="auth-tabs">
+            <a href="/login" aria-current="page">Iniciar sesión</a
+            ><a href="/registro">Crear cuenta</a>
+          </div>
+          <div class="error-summary" role="alert" th:if="${param.error}">
+            Correo o contraseña incorrectos.
+          </div>
+          <div class="success-banner" role="status" th:if="${param.passwordChanged}">
+            Contraseña actualizada. Inicia sesión con tu nueva contraseña.
+          </div>
+          <div class="error-summary" role="alert" th:if="${param.disabled}">
+            Tu cuenta no está activa o sus datos cambiaron. Contacta con la administración.
+          </div>
+          <form th:action="@{/login}" method="post" data-live-validation>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                required
+                maxlength="254"
+                aria-describedby="email-error"
+              />
+              <p id="email-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Contraseña</label>
+              <div class="password-control">
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="loginPassword-error"
+                />
+                <button th:replace="~{fragments :: passwordToggle('loginPassword')}"></button>
+              </div>
+              <p id="loginPassword-error" class="field-error" aria-live="polite"></p>
+            </div>
+            <p class="form-validation-status field-error" data-form-status aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary full">Ingresar</button>
+          </form>
+          <p class="form-disclaimer">
+            Tu información está protegida. Puedes cerrar sesión en cualquier momento.
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

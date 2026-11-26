@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('No se pudo completar la operación')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div
+          class="error-summary"
+          role="alert"
+          th:if="${status == null and error != null}"
+          th:text="${error}"
+        ></div>
+        <section class="panel">
+          <span class="eyebrow">IMPERIO GYM</span>
+          <h1>No se pudo completar la operación</h1>
+          <p th:if="${status != null or error == null}">
+            La página no está disponible o los datos no son válidos.
+          </p>
+          <a class="btn btn-primary" href="/cuenta">Volver a mi cuenta</a
+          ><a class="btn btn-secondary" href="/">Ir al inicio</a>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

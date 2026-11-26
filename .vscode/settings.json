@@ -1,0 +1,5 @@
+{
+  "maven.executable.preferMavenWrapper": true,
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "interactive"
+}

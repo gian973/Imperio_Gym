@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Clientes')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('clientes')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">CLIENTES</span>
+            <h1>Clientes y membresías</h1>
+            <p>Consulta el estado real de cada cuenta y la vigencia de su plan.</p>
+          </div>
+        </div>
+        <form action="/admin/clientes" method="get" class="admin-search">
+          <label for="q">Buscar por nombre o correo</label>
+          <div class="table-actions">
+            <input id="q" name="q" type="search" maxlength="254" th:value="${q}" /><button
+              class="btn btn-primary"
+              type="submit"
+            >
+              Buscar
+            </button>
+          </div>
+        </form>
+        <section class="panel">
+          <p th:if="${#lists.isEmpty(clients)}">No hay clientes que coincidan con la búsqueda.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(clients)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Correo</th>
+                  <th>Plan</th>
+                  <th>Membresía</th>
+                  <th>Vencimiento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="c : ${clients}">
+                  <td th:text="${c.account.name}"></td>
+                  <td th:text="${c.account.email}"></td>
+                  <td th:text="${c.membership != null ? c.membership.plan.name : 'Sin plan'}"></td>
+                  <td
+                    th:text="${c.active ? 'Activa' : (c.membership == null ? 'Sin membresía' : (c.membership.status == 'ACTIVA' ? 'Vencida o futura' : c.membership.status))}"
+                  ></td>
+                  <td
+                    th:text="${c.membership != null ? #temporals.format(c.membership.endsOn,'dd/MM/yyyy') : '—'}"
+                  ></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

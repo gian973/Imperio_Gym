@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Estado del pago')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('pagos')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">MERCADO PAGO</span>
+            <h1>Estado de tu pago</h1>
+            <p>La membresía se actualiza cuando se verifica la acreditación.</p>
+          </div>
+        </div>
+        <section
+          class="panel admin-form"
+          data-payment-state
+          th:attr="data-status=${order.status},data-state-url=@{/pagos/{id}/estado(id=${order.id})}"
+        >
+          <span class="status status-neutral" th:text="${order.status}"></span>
+          <h2 th:text="${order.plan.name}"></h2>
+          <p th:text="${'Total: S/ ' + order.amount}"></p>
+          <div th:if="${order.status == 'PAGADA'}">
+            <p class="validation-success">Pago confirmado. Tu membresía está actualizada.</p>
+            <p
+              th:text="${'Vigencia acreditada hasta ' + #temporals.format(order.membershipEnd,'dd/MM/yyyy')}"
+            ></p>
+            <a class="btn btn-primary" href="/clases">Reservar una clase</a>
+          </div>
+          <div th:if="${order.status == 'CREADA' or order.status == 'PENDIENTE'}">
+            <p>Esperando confirmación de Mercado Pago. No necesitas repetir la compra.</p>
+            <a
+              th:if="${order.checkoutUrl != null}"
+              class="btn btn-primary"
+              th:href="${order.checkoutUrl}"
+              rel="noreferrer"
+              >Pagar con Mercado Pago</a
+            >
+          </div>
+          <p th:if="${order.status == 'CANCELADA'}">
+            El pago no se completó. Puedes seleccionar tu plan e iniciar una nueva compra.
+          </p>
+          <p th:if="${order.status == 'REEMBOLSADA' or order.status == 'EN_REVISION'}">
+            Este pago requiere revisión. Comunícate con la administración del gimnasio.
+          </p>
+          <form
+            th:action="@{/pagos/{id}/actualizar(id=${order.id})}"
+            method="post"
+            class="schedule-list"
+          >
+            <button class="btn btn-secondary" type="submit">Consultar estado del pago</button>
+          </form>
+          <p class="field-hint" data-payment-message aria-live="polite"></p>
+        </section>
+        <script src="/js/payment-status.js" type="module"></script>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Mi agenda')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('agenda')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">PORTAL DEL COACH</span>
+            <h1>Mi agenda</h1>
+            <p>Tus clases asignadas y los clientes que asistirán.</p>
+          </div>
+        </div>
+        <p>
+          <a class="btn btn-primary" href="/coach/disponibilidad">Gestionar mi disponibilidad</a>
+        </p>
+        <section class="panel">
+          <p th:if="${#lists.isEmpty(schedules)}">Aún no tienes clases asignadas.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(schedules)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Clase</th>
+                  <th>Fecha</th>
+                  <th>Horario</th>
+                  <th>Sala</th>
+                  <th>Cupo</th>
+                  <th>Clientes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="s : ${schedules}">
+                  <td th:text="${s.name}"></td>
+                  <td th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
+                  <td
+                    th:text="${#temporals.format(s.horaInicio,'HH:mm') + ' – ' + #temporals.format(s.horaFin,'HH:mm')}"
+                  ></td>
+                  <td th:text="${s.room}"></td>
+                  <td th:text="${s.cupoMaximo}"></td>
+                  <td>
+                    <a
+                      class="btn btn-secondary"
+                      th:href="@{/gestion/horarios/{id}/clientes(id=${s.id})}"
+                      >Ver reservas</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

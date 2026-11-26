@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Horarios y cupos')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('horarios')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">AGENDA</span>
+            <h1>Horarios y cupos</h1>
+            <p>
+              Cada clase debe estar dentro de la disponibilidad del coach, sin cruces de coach ni de
+              sala.
+            </p>
+          </div>
+        </div>
+        <section class="panel">
+          <h2 th:text="${editingId == null ? 'Programar clase' : 'Editar horario'}"></h2>
+          <p class="field-hint" th:if="${#lists.isEmpty(coaches)}">
+            Primero crea y activa un coach, y registra su disponibilidad.
+          </p>
+          <form
+            th:action="${editingId == null ? '/gestion/horarios' : '/gestion/horarios/' + editingId + '/editar'}"
+            method="post"
+            th:object="${schedule}"
+            data-live-validation
+          >
+            <div class="error-summary" role="alert" tabindex="-1" th:if="${#fields.hasAnyErrors()}">
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="schedule-fields">
+              <div class="field">
+                <label for="name">Nombre de la clase</label
+                ><input
+                  th:field="*{name}"
+                  type="text"
+                  required
+                  maxlength="100"
+                  aria-describedby="name-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('name')}"
+                />
+                <p id="name-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="coachId">Coach</label
+                ><select
+                  th:field="*{coachId}"
+                  required
+                  aria-describedby="coachId-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('coachId')}"
+                >
+                  <option value="">Seleccionar coach</option>
+                  <option th:each="c : ${coaches}" th:value="${c.id}" th:text="${c.name}"></option>
+                </select>
+                <p id="coachId-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('coachId')}" th:errors="*{coachId}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="room">Sala o espacio</label
+                ><input
+                  th:field="*{room}"
+                  type="text"
+                  required
+                  maxlength="80"
+                  aria-describedby="room-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('room')}"
+                />
+                <p id="room-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('room')}" th:errors="*{room}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="date">Fecha</label
+                ><input
+                  th:field="*{date}"
+                  type="date"
+                  required
+                  th:min="${today}"
+                  aria-describedby="date-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('date')}"
+                />
+                <p id="date-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="horaInicio">Hora de inicio</label
+                ><input
+                  th:field="*{horaInicio}"
+                  type="time"
+                  required
+                  aria-describedby="horaInicio-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('horaInicio')}"
+                />
+                <p id="horaInicio-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('horaInicio')}" th:errors="*{horaInicio}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="horaFin">Hora de fin</label
+                ><input
+                  th:field="*{horaFin}"
+                  type="time"
+                  required
+                  aria-describedby="horaFin-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('horaFin')}"
+                />
+                <p id="horaFin-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('horaFin')}" th:errors="*{horaFin}"></span>
+                </p>
+              </div>
+              <div class="field">
+                <label for="cupoMaximo">Cupo máximo</label
+                ><input
+                  th:field="*{cupoMaximo}"
+                  type="number"
+                  required
+                  min="1"
+                  max="2147483647"
+                  step="1"
+                  aria-describedby="cupoMaximo-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('cupoMaximo')}"
+                />
+                <p id="cupoMaximo-error" class="field-error" aria-live="polite">
+                  <span th:if="${#fields.hasErrors('cupoMaximo')}" th:errors="*{cupoMaximo}"></span>
+                </p>
+              </div>
+            </div>
+            <p data-form-status class="field-error form-validation-status" aria-live="polite"></p>
+            <div class="table-actions">
+              <button type="submit" class="btn btn-primary">Guardar horario</button
+              ><a th:if="${editingId != null}" class="btn btn-secondary" href="/gestion/horarios"
+                >Cancelar edición</a
+              >
+            </div>
+          </form>
+        </section>
+        <details class="panel schedule-list">
+          <summary>Ver disponibilidad de los coaches</summary>
+          <p th:if="${#lists.isEmpty(windows)}">
+            No hay bloques de disponibilidad para las próximas fechas.
+          </p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(windows)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Coach</th>
+                  <th>Fecha</th>
+                  <th>Desde</th>
+                  <th>Hasta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="a : ${windows}">
+                  <td th:text="${a.coach.name}"></td>
+                  <td th:text="${#temporals.format(a.date,'dd/MM/yyyy')}"></td>
+                  <td th:text="${#temporals.format(a.horaInicio,'HH:mm')}"></td>
+                  <td th:text="${#temporals.format(a.horaFin,'HH:mm')}"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <section class="panel schedule-list">
+          <h2>Clases programadas</h2>
+          <p th:if="${#lists.isEmpty(rows)}">Todavía no hay clases programadas.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Clase</th>
+                  <th>Coach / sala</th>
+                  <th>Fecha</th>
+                  <th>Horario</th>
+                  <th>Reservas / cupo</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="row : ${rows}" th:with="s=${row.schedule}">
+                  <td th:text="${s.name}"></td>
+                  <td>
+                    <span th:text="${s.coach != null ? s.coach.name : 'Sin asignar'}"></span
+                    ><br /><small th:text="${s.room}"></small>
+                  </td>
+                  <td th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
+                  <td
+                    th:text="${#temporals.format(s.horaInicio,'HH:mm') + ' – ' + #temporals.format(s.horaFin,'HH:mm')}"
+                  ></td>
+                  <td th:text="${row.reserved + ' / ' + s.cupoMaximo}"></td>
+                  <td
+                    th:text="${s.cancelled ? 'Cancelada' : (row.future ? 'Programada' : 'Iniciada / finalizada')}"
+                  ></td>
+                  <td>
+                    <div class="table-actions">
+                      <a
+                        class="btn btn-secondary"
+                        th:href="@{/gestion/horarios/{id}/clientes(id=${s.id})}"
+                        >Ver reservas</a
+                      ><a
+                        th:if="${!s.cancelled and row.future}"
+                        class="btn btn-secondary"
+                        th:href="@{/gestion/horarios/{id}/editar(id=${s.id})}"
+                        >Editar</a
+                      >
+                      <form
+                        th:if="${!s.cancelled and row.future}"
+                        th:action="@{/gestion/horarios/{id}/cancelar(id=${s.id})}"
+                        method="post"
+                        data-confirm="¿Cancelar esta clase y sus reservas?"
+                      >
+                        <button class="btn btn-secondary danger-action" type="submit">
+                          Cancelar clase
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

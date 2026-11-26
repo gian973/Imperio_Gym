@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Crear cuenta')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="auth-page">
+          <span class="eyebrow">EMPIEZA HOY</span>
+          <h1>Continúa con tu plan</h1>
+          <p>Crea tu cuenta para gestionar tu entrenamiento.</p>
+          <div class="selected-plan" th:if="${selected != null}">
+            <span>Tu selección</span><b th:text="${selected.name}"></b
+            ><strong th:text="'S/ ' + ${selected.price}"></strong>
+          </div>
+          <div class="auth-tabs">
+            <a href="/login">Iniciar sesión</a
+            ><a href="/registro" aria-current="page">Crear cuenta</a>
+          </div>
+          <form
+            th:action="@{/registro}"
+            method="post"
+            th:object="${registration}"
+            data-live-validation
+          >
+            <div
+              id="form-errors"
+              class="error-summary"
+              role="alert"
+              tabindex="-1"
+              th:if="${#fields.hasAnyErrors()}"
+            >
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="field">
+              <label for="name">Nombre completo</label>
+              <input
+                th:field="*{name}"
+                autocomplete="name"
+                required
+                maxlength="100"
+                aria-describedby="name-error"
+                th:attr="aria-invalid=${#fields.hasErrors('name')}"
+              />
+              <p id="name-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+              </p>
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input
+                th:field="*{email}"
+                type="email"
+                autocomplete="username"
+                required
+                maxlength="254"
+                aria-describedby="email-error"
+                th:attr="aria-invalid=${#fields.hasErrors('email')}"
+              />
+              <p id="email-error" class="field-error" aria-live="polite">
+                <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+              </p>
+            </div>
+            <div th:replace="~{fragments :: passwordFields}"></div>
+            <label class="check-row"
+              ><input
+                th:field="*{terms}"
+                type="checkbox"
+                required
+                aria-describedby="terms1-error"
+              />Acepto las condiciones del portal.</label
+            >
+            <p id="terms1-error" class="field-error" aria-live="polite">
+              <span th:if="${#fields.hasErrors('terms')}" th:errors="*{terms}"></span>
+            </p>
+            <details>
+              <summary>Condiciones del portal</summary>
+              <p>
+                La cuenta permite registrar intenciones de compra y solicitudes. Una intención
+                pendiente no acredita pago ni activa acceso. Los datos se utilizan para estas
+                gestiones; el sustento adjunto se almacena de forma privada.
+              </p>
+            </details>
+            <p class="form-validation-status field-error" data-form-status aria-live="polite"></p>
+            <button class="btn btn-primary full" type="submit">Crear cuenta</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

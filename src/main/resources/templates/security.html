@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Seguridad')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: portalNav('seguridad')}"></div>
+        <section class="auth-page">
+          <span class="eyebrow">SEGURIDAD DE TU CUENTA</span>
+          <h1>Cambiar contraseña</h1>
+          <p>Confirma tu contraseña actual. Al guardar tendrás que iniciar sesión nuevamente.</p>
+          <form
+            th:action="@{/seguridad}"
+            method="post"
+            th:object="${passwordChange}"
+            data-live-validation
+          >
+            <div class="error-summary" tabindex="-1" role="alert" th:if="${#fields.hasAnyErrors()}">
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+            </div>
+            <div class="field">
+              <label for="currentPassword">Contraseña actual</label>
+              <div class="password-control">
+                <input
+                  id="currentPassword"
+                  name="currentPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="currentPassword-error"
+                  th:attr="aria-invalid=${#fields.hasErrors('currentPassword')}"
+                />
+                <button th:replace="~{fragments :: passwordToggle('currentPassword')}"></button>
+              </div>
+              <p id="currentPassword-error" class="field-error" aria-live="polite">
+                <span
+                  th:if="${#fields.hasErrors('currentPassword')}"
+                  th:errors="*{currentPassword}"
+                ></span>
+              </p>
+            </div>
+            <div th:replace="~{fragments :: passwordFields}"></div>
+            <p class="form-validation-status field-error" data-form-status aria-live="polite"></p>
+            <button class="btn btn-primary full" type="submit">Guardar contraseña</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

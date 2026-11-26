@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "name": "reference-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "reference-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "home-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "home-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "home-320",
+      "viewport": 320,
+      "width": 320
+    },
+    {
+      "name": "accessibility-mobile",
+      "viewport": 320,
+      "width": 320
+    },
+    {
+      "name": "register-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "login-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "summary-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "summary-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "account-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "account-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "requests-desktop",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "requests-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "preferences-mobile",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "preferences-desktop",
+      "viewport": 1440,
+      "width": 1440
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "Registro y acceso reales",
+    "Plan seleccionado conservado",
+    "Precio 114.99 del servidor",
+    "Compra pendiente sin activación",
+    "Reenvío sin duplicados",
+    "Preferencias persistidas",
+    "Logout",
+    "Diálogo: Tab, Escape y retorno de foco",
+    "Escala persistida",
+    "Sin desbordamiento horizontal en vistas revisadas"
+  ]
+}

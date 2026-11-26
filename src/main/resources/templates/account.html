@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Mi cuenta')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: portalNav('cuenta')}"></div>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="account-heading">
+          <div>
+            <span class="eyebrow">MI CUENTA</span>
+            <h1 th:text="'Hola, ' + ${member.name}"></h1>
+            <p>
+              Esta es la situación de tu membresía al
+              <time th:text="${#temporals.format(today,'dd/MM/yyyy')}"></time>.
+            </p>
+          </div>
+          <div class="member-id">PORTAL DEL SOCIO</div>
+        </div>
+        <div class="membership-card" th:if="${membership != null}">
+          <div class="membership-main">
+            <span
+              class="status status-neutral"
+              th:text="${membershipActive ? 'Activa' : (membership.status == 'ACTIVA' ? 'Fuera de vigencia' : membership.status)}"
+            ></span>
+            <h2 th:text="${membership.plan.name}"></h2>
+            <p th:if="${membershipActive}">Tu acceso está activo en todas nuestras sedes.</p>
+            <p>
+              Inicio: <time th:text="${#temporals.format(membership.startsOn,'dd/MM/yyyy')}"></time>
+            </p>
+            <div class="membership-actions">
+              <a class="btn btn-primary" href="/renovar">Renovar membresía</a>
+            </div>
+          </div>
+          <div class="expiry-block">
+            <span>VENCE EL</span
+            ><strong th:text="${#temporals.format(membership.endsOn,'dd/MM/yyyy')}"></strong>
+            <div>
+              <b th:text="${daysRemaining}"></b><span>días<br />restantes</span>
+            </div>
+          </div>
+        </div>
+        <div class="membership-card" th:if="${membership == null}">
+          <div class="membership-main">
+            <span class="status status-neutral">Sin membresía activa</span>
+            <h2>Tu próximo paso empieza aquí</h2>
+            <p>Elige tu plan. Una intención pendiente de pago no activa el acceso.</p>
+            <a class="btn btn-primary" href="/#planes">Conocer planes</a>
+          </div>
+        </div>
+        <div class="quick-links">
+          <a class="panel" href="/solicitudes"
+            ><span class="eyebrow">SOLICITUDES</span>
+            <h2>Gestiona un congelamiento</h2>
+            <p>Registra un periodo y sigue su revisión.</p></a
+          ><a class="panel" href="/preferencias"
+            ><span class="eyebrow">PREFERENCIAS</span>
+            <h2>Recordatorios de vencimiento</h2>
+            <p>Configura tus preferencias de WhatsApp.</p></a
+          >
+        </div>
+        <p class="table-actions">
+          <a class="btn btn-primary" href="/clases">Reservar clases con coaches</a
+          ><a class="btn btn-secondary" href="/pagos">Mis pagos</a>
+        </p>
+        <section class="panel">
+          <span class="eyebrow">MIS OPERACIONES</span>
+          <h2>Intenciones de compra y renovación</h2>
+          <p>
+            Las solicitudes pendientes no acreditan un pago. Consulta tus pagos confirmados y
+            reserva tus clases desde el portal.
+          </p>
+          <div class="empty-state" th:if="${#lists.isEmpty(intents)}">
+            Aún no tienes intenciones registradas.
+          </div>
+          <div class="table-wrap" th:if="${!#lists.isEmpty(intents)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha (Lima)</th>
+                  <th>Plan</th>
+                  <th>Operación</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Pago</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="intent : ${intents}">
+                  <td
+                    th:text="${#temporals.format(intent.createdAt.atZone(T(java.time.ZoneId).of('America/Lima')),'dd/MM/yyyy HH:mm')}"
+                  ></td>
+                  <td th:text="${intent.plan.name}"></td>
+                  <td th:text="${intent.kind == 'COMPRA' ? 'Compra' : 'Renovación'}"></td>
+                  <td th:text="'S/ ' + ${intent.amount}"></td>
+                  <td><span class="status status-warning">Pendiente de pago</span></td>
+                  <td>
+                    <form
+                      th:if="${paymentReady}"
+                      th:action="@{/pagos/iniciar/{id}(id=${intent.id})}"
+                      method="post"
+                    >
+                      <button type="submit" class="btn btn-primary">Pagar con Mercado Pago</button>
+                    </form>
+                    <span th:unless="${paymentReady}"
+                      >Pago en línea pendiente de configuración</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

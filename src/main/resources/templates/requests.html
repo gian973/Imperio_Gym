@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Solicitudes')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: portalNav('solicitudes')}"></div>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">SOLICITUDES</span>
+            <h1>Gestiona un congelamiento</h1>
+            <p>Registra el periodo y consulta cada etapa de la revisión.</p>
+          </div>
+        </div>
+        <div class="requests-grid">
+          <form
+            class="request-form"
+            th:action="@{/solicitudes}"
+            method="post"
+            enctype="multipart/form-data"
+            th:object="${freeze}"
+          >
+            <h2>Nueva solicitud</h2>
+            <div
+              id="form-errors"
+              class="error-summary"
+              role="alert"
+              tabindex="-1"
+              th:if="${#fields.hasAnyErrors()}"
+            >
+              <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
+              <p>Si elegiste un documento, vuelve a seleccionarlo para reenviar.</p>
+            </div>
+            <div class="integration-note" th:if="${!canFreeze}">
+              <p>Necesitas una membresía activa para enviar una solicitud.</p>
+            </div>
+            <fieldset th:disabled="${!canFreeze}">
+              <legend class="sr-only">Datos del congelamiento</legend>
+              <label class="field"
+                >Tipo de solicitud<select
+                  th:field="*{kind}"
+                  th:attr="aria-invalid=${#fields.hasErrors('kind')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
+                >
+                  <option value="Salud">Por salud</option>
+                  <option value="Viaje">Por viaje</option>
+                </select></label
+              >
+              <div class="form-grid">
+                <label class="field"
+                  >Fecha de inicio<input
+                    type="date"
+                    th:field="*{start}"
+                    th:attr="aria-invalid=${#fields.hasErrors('start')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
+                    th:min="${today}"
+                    th:max="${maxDate}"
+                    required /></label
+                ><label class="field"
+                  >Fecha final<input
+                    type="date"
+                    th:field="*{end}"
+                    th:attr="aria-invalid=${#fields.hasErrors('end')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
+                    th:min="${today}"
+                    th:max="${maxDate}"
+                    required
+                /></label>
+              </div>
+              <label class="field"
+                >Motivo<textarea
+                  th:field="*{reason}"
+                  th:attr="aria-invalid=${#fields.hasErrors('reason')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
+                  rows="4"
+                  required
+                  minlength="10"
+                  maxlength="1000"
+                  placeholder="Cuéntanos brevemente por qué necesitas congelar tu membresía."
+                ></textarea>
+              </label>
+              <div class="field">
+                <label for="document">Documento de sustento (opcional)</label>
+                <div class="file-control">
+                  <input
+                    id="document"
+                    type="file"
+                    name="document"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    aria-describedby="file-hint selected-file"
+                  />
+                  <span class="file-button" aria-hidden="true">Seleccionar archivo</span>
+                  <span id="selected-file" aria-live="polite">Ningún archivo seleccionado</span>
+                </div>
+              </div>
+              <p class="field-hint" id="file-hint">
+                PDF, JPG o PNG. Máximo 5 MB. Tu documento se guarda de forma privada.
+              </p>
+              <button class="btn btn-primary full" type="submit">
+                Enviar solicitud para revisión
+              </button>
+            </fieldset>
+            <p class="form-disclaimer">El envío no implica aprobación automática.</p>
+          </form>
+          <section class="tracking-panel">
+            <span class="eyebrow">SEGUIMIENTO</span>
+            <h2>Mis solicitudes</h2>
+            <div class="empty-state" th:if="${#lists.isEmpty(requests)}">
+              <b>Aún no tienes solicitudes</b>
+              <p>Las solicitudes que envíes aparecerán aquí.</p>
+            </div>
+            <article class="request-item" th:each="r : ${requests}">
+              <div class="request-top">
+                <h3 th:text="'Congelamiento por ' + ${#strings.toLowerCase(r.kind)}"></h3>
+                <span class="status status-warning" th:text="${r.statusLabel}"></span>
+              </div>
+              <p>
+                <time th:text="${#temporals.format(r.startsOn,'dd/MM/yyyy')}"></time> —
+                <time th:text="${#temporals.format(r.endsOn,'dd/MM/yyyy')}"></time>
+              </p>
+              <p th:text="${r.reason}"></p>
+              <div class="timeline">
+                <span class="done"><i>✓</i><b>Enviada</b></span
+                ><span th:classappend="${r.status != 'ENVIADA' ? 'done' : ''}"
+                  ><i>2</i><b>En revisión</b></span
+                ><span
+                  th:classappend="${r.status == 'APROBADA' || r.status == 'RECHAZADA' ? 'done' : ''}"
+                  ><i>3</i><b th:text="${r.status == 'RECHAZADA' ? 'Rechazada' : 'Aprobación'}"></b
+                ></span>
+              </div>
+              <p th:if="${r.rejection}" th:text="${r.rejection}"></p>
+              <a th:if="${r.filePath != null}" th:href="@{/solicitudes/{id}/documento(id=${r.id})}"
+                >Descargar documento privado</a
+              >
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

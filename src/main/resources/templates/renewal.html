@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Renovar membresía')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: portalNav('renovar')}"></div>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">SIGUE AVANZANDO</span>
+            <h1>Renueva o cambia tu plan</h1>
+            <p>
+              Compara tus opciones. Una renovación pendiente no modifica tu fecha de vencimiento.
+            </p>
+          </div>
+        </div>
+        <div class="integration-note" th:if="${!hasMembership}">
+          <p>Aún no tienes una membresía. <a href="/#planes">Selecciona tu primer plan</a>.</p>
+        </div>
+        <div class="plan-grid" th:if="${hasMembership}">
+          <th:block th:each="plan : ${plans}"
+            ><article th:replace="~{fragments :: plan(${plan},true)}"></article
+          ></th:block>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

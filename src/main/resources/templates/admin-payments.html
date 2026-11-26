@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Pagos')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('pagos')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">MERCADO PAGO</span>
+            <h1>Pagos y membresías</h1>
+            <p>Solo los pagos verificados con el proveedor acreditan una membresía.</p>
+          </div>
+        </div>
+        <section class="panel">
+          <p th:unless="${paymentReady}">Mercado Pago está pendiente de configuración.</p>
+          <p th:if="${#lists.isEmpty(payments)}">Todavía no hay órdenes de pago.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(payments)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Plan</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Vigencia acreditada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="o : ${payments}">
+                  <td th:text="${o.member.name}"></td>
+                  <td th:text="${o.plan.name}"></td>
+                  <td th:text="${'S/ ' + o.amount}"></td>
+                  <td th:text="${o.status}"></td>
+                  <td
+                    th:text="${o.membershipEnd != null ? #temporals.format(o.membershipEnd,'dd/MM/yyyy') : 'Pendiente'}"
+                  ></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+.git/
+.tools/
+target/
+data/
+reference/
+node_modules/
+test-results/
+docs/
+mvnw
+mvnw.cmd

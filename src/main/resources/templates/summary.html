@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Resumen de tu plan')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: messages}"></div>
+        <a class="back-link" href="/#planes">Volver a los planes</a>
+        <div class="page-title">
+          <div>
+            <span
+              class="eyebrow"
+              th:text="${kind == 'RENOVACION' ? 'RENOVACIÓN' : 'TU PRÓXIMO PASO'}"
+            ></span>
+            <h1>Revisa tu selección</h1>
+            <p>Todo claro antes de continuar.</p>
+          </div>
+        </div>
+        <div class="purchase-layout">
+          <section class="panel">
+            <div class="review-plan-head">
+              <div>
+                <span>MEMBRESÍA IMPERIO GYM</span>
+                <h2 th:text="${selected.name}"></h2>
+                <p th:text="${selected.duration} + ' de acceso a todas las sedes'"></p>
+              </div>
+              <div class="review-price">
+                <small>S/</small><strong th:text="${selected.price}"></strong>
+              </div>
+            </div>
+            <ul class="benefit-list">
+              <li>Sala de musculación y clases grupales</li>
+              <li>Acceso a todas las sedes</li>
+              <li>Gestión de tu membresía desde el portal</li>
+            </ul>
+            <div class="integration-note">
+              <p>
+                <strong>Tu membresía se activa con el pago confirmado.</strong><br />Registra tu
+                solicitud y continúa con Mercado Pago desde Mi cuenta. El acceso se habilita cuando
+                el servidor verifica la acreditación.
+                <span th:unless="${paymentReady}"
+                  >Los pagos en línea aún no están habilitados en este entorno.</span
+                >
+              </p>
+            </div>
+          </section>
+          <aside class="panel order-summary">
+            <span class="eyebrow">RESUMEN</span>
+            <h2 th:text="${selected.name}"></h2>
+            <dl class="summary-lines">
+              <dt>Duración</dt>
+              <dd th:text="${selected.duration}"></dd>
+              <dt>Precio regular</dt>
+              <dd th:text="'S/ ' + ${selected.listPrice}"></dd>
+              <dt>Descuento</dt>
+              <dd th:text="'− S/ ' + ${selected.discount}"></dd>
+            </dl>
+            <div class="summary-total">
+              <span>Total</span><strong th:text="'S/ ' + ${selected.price}"></strong>
+            </div>
+            <form th:action="@{/compras}" method="post">
+              <button class="btn btn-primary full" type="submit">
+                Registrar intención pendiente
+              </button>
+            </form>
+            <p class="field-hint">
+              Registrar la solicitud no realiza un cobro. La vigencia se acredita al confirmar el
+              pago.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+-- El portal usa JDBC, nunca PostgREST ni Supabase Auth.
+REVOKE ALL ON SCHEMA gym FROM PUBLIC;
+DO $$ BEGIN
+ IF EXISTS (SELECT FROM pg_roles WHERE rolname='anon') THEN
+  REVOKE ALL ON SCHEMA gym FROM anon;
+  REVOKE ALL ON ALL TABLES IN SCHEMA gym FROM anon;
+ END IF;
+ IF EXISTS (SELECT FROM pg_roles WHERE rolname='authenticated') THEN
+  REVOKE ALL ON SCHEMA gym FROM authenticated;
+  REVOKE ALL ON ALL TABLES IN SCHEMA gym FROM authenticated;
+ END IF;
+END $$;
+ALTER TABLE gym.members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE gym.memberships ENABLE ROW LEVEL SECURITY;
+ALTER TABLE gym.purchase_intents ENABLE ROW LEVEL SECURITY;
+ALTER TABLE gym.freeze_requests ENABLE ROW LEVEL SECURITY;

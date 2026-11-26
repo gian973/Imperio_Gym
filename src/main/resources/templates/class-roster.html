@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Reservas de la clase')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('horarios')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">ASISTENTES</span>
+            <h1>Reservas de la clase</h1>
+            <p></p>
+          </div>
+        </div>
+        <section class="panel">
+          <h2 th:text="${classSchedule.name}"></h2>
+          <p
+            th:text="${#temporals.format(classSchedule.date,'dd/MM/yyyy') + ' · ' + #temporals.format(classSchedule.horaInicio,'HH:mm')}"
+          ></p>
+          <p th:if="${#lists.isEmpty(bookings)}">Esta clase no tiene reservas confirmadas.</p>
+          <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Correo</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="b : ${bookings}">
+                  <td th:text="${b.member.name}"></td>
+                  <td th:text="${b.member.email}"></td>
+                  <td>Confirmada</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>
