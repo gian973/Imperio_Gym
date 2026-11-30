@@ -26,6 +26,10 @@ public class PaymentService {
         return gateway.ready();
     }
 
+    public boolean simulatorMode() {
+        return gateway.simulatorMode();
+    }
+
     public PaymentOrder own(String email, UUID id) {
         return fulfillment.own(email, id);
     }
@@ -42,6 +46,53 @@ public class PaymentService {
         fulfillment.verify(order, response);
         fulfillment.attach(order.id, response, gateway.checkoutUrl(response));
         return fulfillment.own(email, order.id);
+    }
+
+    public PaymentOrder simulatePayment(String email, UUID orderId, String outcome) {
+        if (!gateway.simulatorMode()) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        PaymentOrder order = own(email, orderId);
+        if (
+            order.providerId == null ||
+            order.paidAt != null ||
+            !Set.of("CREADA", "PENDIENTE").contains(order.status)
+        ) return order;
+        gateway.resolveSimulatedOrder(order, outcome);
+        String requestId = UUID.randomUUID().toString();
+        String signature = signWebhook(order.providerId, requestId);
+        notification(
+            order.providerId,
+            signature,
+            requestId,
+            gateway.webhookNotificationBody(order.providerId)
+        );
+        return own(email, orderId);
+    }
+
+    private String signWebhook(String id, String requestId) {
+        try {
+            String ts = String.valueOf(System.currentTimeMillis());
+            String manifest =
+                "id:" +
+                id.toLowerCase(Locale.ROOT) +
+                ";request-id:" +
+                requestId +
+                ";ts:" +
+                ts +
+                ";";
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(
+                new SecretKeySpec(
+                    gateway.webhookSecret().getBytes(StandardCharsets.UTF_8),
+                    "HmacSHA256"
+                )
+            );
+            String hex = HexFormat.of().formatHex(
+                mac.doFinal(manifest.getBytes(StandardCharsets.UTF_8))
+            );
+            return "ts=" + ts + ",v1=" + hex;
+        } catch (GeneralSecurityException e) {
+            throw new IllegalStateException("No se pudo firmar la notificación simulada.");
+        }
     }
 
     public void refresh(String email, UUID id) {

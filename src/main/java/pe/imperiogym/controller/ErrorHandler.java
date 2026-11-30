@@ -24,6 +24,7 @@ public class ErrorHandler {
         model.addAttribute("today", service.today());
         model.addAttribute("nowTime", java.time.LocalTime.now(service.clock()));
         model.addAttribute("paymentReady", payments.ready());
+        model.addAttribute("paymentSimulator", payments.simulatorMode());
         if (principal != null) model.addAttribute("member", service.member(principal.getName()));
     }
 

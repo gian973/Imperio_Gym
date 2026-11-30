@@ -20,6 +20,7 @@
             <table>
               <thead>
                 <tr>
+                  <th>Comprobante</th>
                   <th>Plan</th>
                   <th>Total</th>
                   <th>Estado</th>
@@ -29,6 +30,9 @@
               </thead>
               <tbody>
                 <tr th:each="o : ${payments}">
+                  <td
+                    th:text="${o.status == 'PAGADA' ? T(pe.imperiogym.service.ReceiptSupport).seriesNumber(o.id) : '-'}"
+                  ></td>
                   <td th:text="${o.plan.name}"></td>
                   <td th:text="${'S/ ' + o.amount}"></td>
                   <td th:text="${o.status}"></td>
@@ -36,7 +40,12 @@
                     th:text="${o.membershipEnd != null ? #temporals.format(o.membershipEnd,'dd/MM/yyyy') : 'Pendiente'}"
                   ></td>
                   <td>
-                    <a class="btn btn-secondary" th:href="@{/pagos/{id}(id=${o.id})}">Ver pago</a>
+                    <a
+                      class="btn btn-secondary"
+                      th:href="@{/pagos/{id}(id=${o.id})}"
+                      th:text="${o.status == 'PAGADA' ? 'Ver boleta' : 'Ver pago'}"
+                      >Ver pago</a
+                    >
                   </td>
                 </tr>
               </tbody>

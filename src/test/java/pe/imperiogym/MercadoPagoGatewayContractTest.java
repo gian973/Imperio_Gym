@@ -70,4 +70,29 @@ class MercadoPagoGatewayContractTest {
             ).ready()
         ).isFalse();
     }
+
+    @Test
+    void simulatorOnlyActivatesWhenRealModeIsDisabled() {
+        var sim = new MercadoPagoGateway(false, true, "", "", "", "", "", mapper);
+        assertThat(sim.simulatorMode()).isTrue();
+        assertThat(sim.ready()).isTrue();
+
+        var real = new MercadoPagoGateway(
+            true,
+            true,
+            "test-token",
+            "test-secret",
+            "https://gym.example.test",
+            "123",
+            "456",
+            mapper
+        );
+        assertThat(real.simulatorMode()).isFalse();
+
+        var badUrl = mapper
+            .createObjectNode()
+            .put("external_reference", "00000000-0000-0000-0000-000000000001")
+            .put("checkout_url", "https://attacker.test/phish");
+        assertThatThrownBy(() -> sim.checkoutUrl(badUrl)).isInstanceOf(IllegalStateException.class);
+    }
 }

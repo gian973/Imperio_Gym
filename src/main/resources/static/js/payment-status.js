@@ -1,3 +1,8 @@
+const printBtn = document.querySelector("[data-print-receipt]");
+if (printBtn) {
+  printBtn.addEventListener("click", () => window.print());
+}
+
 const panel = document.querySelector("[data-payment-state]");
 if (panel && ["CREADA", "PENDIENTE"].includes(panel.dataset.status)) {
   let attempts = 0;

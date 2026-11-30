@@ -862,3 +862,201 @@ dialog::backdrop {
   border: 1px solid var(--line);
   border-radius: 4px;
 }
+
+.sunat-receipt {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.sunat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 18px;
+}
+.sunat-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.sunat-brand strong {
+  display: block;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+.sunat-brand span {
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+.sunat-issuer p {
+  margin: 2px 0;
+  font-size: 0.875rem;
+  color: #374151;
+}
+.sunat-doc-box {
+  border: 2px solid #111827;
+  padding: 14px 22px;
+  text-align: center;
+  min-width: 260px;
+  background: #f9fafb;
+}
+.sunat-ruc {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.sunat-doc-title {
+  margin: 6px 0;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  background: #111827;
+  color: #ffffff;
+  padding: 5px 10px;
+}
+.sunat-series {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+.sunat-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+  margin: 18px 0;
+  padding: 14px;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+.sunat-meta-grid div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sunat-meta-grid dt {
+  font-weight: 700;
+  color: #374151;
+}
+.sunat-meta-grid dd {
+  margin: 0;
+}
+.sunat-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.sunat-items th,
+.sunat-items td {
+  border: 1px solid #d1d5db;
+  padding: 10px 8px;
+}
+.sunat-items thead th {
+  background: #111827;
+  color: #ffffff;
+  text-align: left;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.sunat-items .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.sunat-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.sunat-words-box {
+  flex: 1 1 300px;
+}
+.sunat-words {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.sunat-auth-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #166534;
+}
+.sunat-totals {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px 24px;
+  margin: 0;
+  min-width: 240px;
+  border: 1px solid #d1d5db;
+  padding: 12px 16px;
+  font-size: 0.92rem;
+}
+.sunat-totals dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+.sunat-total-label,
+.sunat-total-value {
+  border-top: 2px solid #111827;
+  padding-top: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.sunat-footer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed #9ca3af;
+}
+.sunat-qr {
+  display: block;
+  border: 1px solid #d1d5db;
+  padding: 4px;
+  background: #ffffff;
+}
+.sunat-legal p {
+  margin: 3px 0;
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+@media (max-width: 680px) {
+  .sunat-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .sunat-doc-box {
+    width: 100%;
+  }
+}
+@media print {
+  .site-header,
+  .portal-nav,
+  footer,
+  .no-print,
+  .success-banner,
+  .error-summary {
+    display: none !important;
+  }
+  .portal-page {
+    padding: 0;
+  }
+  .sunat-receipt {
+    box-shadow: none;
+    margin: 0;
+  }
+}

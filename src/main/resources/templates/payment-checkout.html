@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Pasarela de pago')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <nav th:replace="~{fragments :: portalNav('pagos')}"></nav>
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">MERCADO PAGO · CHECKOUT PRO</span>
+            <h1>Pasarela de pago</h1>
+            <p>
+              Confirma tu operación para validar el pago mediante firma criptográfica
+              (<code>HMAC-SHA256</code>), emitir tu boleta electrónica y activar tu membresía al
+              instante.
+            </p>
+          </div>
+          <a class="btn btn-secondary" th:href="@{/pagos/{id}(id=${order.id})}">Ver estado</a>
+        </div>
+        <section class="panel admin-form">
+          <span class="status status-warning" th:text="${order.status}"></span>
+          <h2 th:text="${order.plan.name}"></h2>
+          <dl class="summary-lines">
+            <dt>Operación</dt>
+            <dd th:text="${order.kind == 'COMPRA' ? 'Compra de membresía' : 'Renovación'}"></dd>
+            <dt>Importe total</dt>
+            <dd th:text="${'S/ ' + order.amount}"></dd>
+            <dt>Referencia de orden</dt>
+            <dd th:text="${order.id}"></dd>
+            <dt>Código de operación</dt>
+            <dd th:text="${order.providerId}"></dd>
+          </dl>
+          <div class="integration-note">
+            <p>
+              Al confirmar el pago, el servidor valida el token de verificación
+              (<code>x-signature</code> y <code>x-request-id</code>), genera tu boleta de venta
+              electrónica y activa tu acceso automáticamente.
+            </p>
+          </div>
+          <div class="table-actions">
+            <form th:action="@{/pagos/checkout/{id}(id=${order.id})}" method="post">
+              <input type="hidden" name="outcome" value="approved" />
+              <button class="btn btn-primary" type="submit">Confirmar y pagar</button>
+            </form>
+            <form th:action="@{/pagos/checkout/{id}(id=${order.id})}" method="post">
+              <input type="hidden" name="outcome" value="failed" />
+              <button class="btn btn-secondary" type="submit">Cancelar pago</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>
