@@ -1,58 +1,296 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
   <head th:replace="~{fragments :: head('Pasarela de pago')}"></head>
-  <body>
+  <body class="payment-page">
     <header th:replace="~{fragments :: header}"></header>
     <main id="main" tabindex="-1" class="portal-page">
       <div class="portal-container">
-        <nav th:replace="~{fragments :: portalNav('pagos')}"></nav>
+        <a class="back-link" href="/resumen">← Volver al resumen</a>
+        <ol class="checkout-steps" aria-label="Progreso de tu compra">
+          <li class="is-done"><span>✓</span> Tu plan</li>
+          <li class="is-current" aria-current="step"><span>2</span> Pago</li>
+          <li><span>3</span> Tu boleta</li>
+        </ol>
         <div th:replace="~{fragments :: messages}"></div>
-        <div class="page-title">
-          <div>
-            <span class="eyebrow">MERCADO PAGO · CHECKOUT PRO</span>
-            <h1>Pasarela de pago</h1>
-            <p>
-              Confirma tu operación para validar el pago mediante firma criptográfica
-              (<code>HMAC-SHA256</code>), emitir tu boleta electrónica y activar tu membresía al
-              instante.
-            </p>
-          </div>
-          <a class="btn btn-secondary" th:href="@{/pagos/{id}(id=${order.id})}">Ver estado</a>
+        <div class="checkout-heading">
+          <span class="checkout-demo-badge">PAGO SIMULADO · SIN COBROS REALES</span>
+          <span class="eyebrow">UN PASO MÁS HACIA TU MEJOR VERSIÓN</span>
+          <h1
+            th:text="${paymentMethod == null ? 'Elige tu método de pago' : 'Completa tu pago'}"
+          ></h1>
+          <p>Tu próximo entrenamiento empieza aquí.</p>
         </div>
-        <section class="panel admin-form">
-          <span class="status status-warning" th:text="${order.status}"></span>
-          <h2 th:text="${order.plan.name}"></h2>
-          <dl class="summary-lines">
-            <dt>Operación</dt>
-            <dd th:text="${order.kind == 'COMPRA' ? 'Compra de membresía' : 'Renovación'}"></dd>
-            <dt>Importe total</dt>
-            <dd th:text="${'S/ ' + order.amount}"></dd>
-            <dt>Referencia de orden</dt>
-            <dd th:text="${order.id}"></dd>
-            <dt>Código de operación</dt>
-            <dd th:text="${order.providerId}"></dd>
-          </dl>
-          <div class="integration-note">
-            <p>
-              Al confirmar el pago, el servidor valida el token de verificación
-              (<code>x-signature</code> y <code>x-request-id</code>), genera tu boleta de venta
-              electrónica y activa tu acceso automáticamente.
-            </p>
-          </div>
-          <div class="table-actions">
-            <form th:action="@{/pagos/checkout/{id}(id=${order.id})}" method="post">
-              <input type="hidden" name="outcome" value="approved" />
-              <button class="btn btn-primary" type="submit">Confirmar y pagar</button>
+        <div class="checkout-layout">
+          <section class="checkout-panel">
+            <div class="checkout-section-title">
+              <span class="checkout-icon" aria-hidden="true">▤</span>
+              <div>
+                <h2
+                  th:text="${paymentMethod == null ? '¿Cómo quieres pagar?' : 'Paga con ' + paymentMethodLabel}"
+                ></h2>
+                <p>Yape · Tarjeta · Plin — Simulación local</p>
+              </div>
+            </div>
+            <form
+              th:if="${paymentMethod == null}"
+              th:action="@{/pagos/checkout/{id}(id=${order.id})}"
+              method="get"
+            >
+              <fieldset class="checkout-methods">
+                <legend class="sr-only">Selecciona tu método de pago</legend>
+                <label class="payment-method-option">
+                  <input type="radio" name="method" value="yape" required />
+                  <span class="wallet-method-icon wallet-yape" aria-hidden="true">Y</span>
+                  <span
+                    ><strong>Yape</strong
+                    ><small>Simula con un celular y un código ficticios</small></span
+                  >
+                  <span class="method-arrow" aria-hidden="true">→</span>
+                </label>
+                <label class="payment-method-option">
+                  <input type="radio" name="method" value="credit" required />
+                  <span class="method-card-icon" aria-hidden="true">▰</span>
+                  <span
+                    ><strong>Tarjeta de crédito</strong
+                    ><small>Paga el total de tu membresía</small></span
+                  >
+                  <span class="method-arrow" aria-hidden="true">→</span>
+                </label>
+                <label class="payment-method-option">
+                  <input type="radio" name="method" value="debit" required />
+                  <span class="method-card-icon" aria-hidden="true">▰</span>
+                  <span
+                    ><strong>Tarjeta de débito</strong
+                    ><small>Paga con el saldo de tu tarjeta</small></span
+                  >
+                  <span class="method-arrow" aria-hidden="true">→</span>
+                </label>
+                <label class="payment-method-option">
+                  <input type="radio" name="method" value="plin" required />
+                  <span class="wallet-method-icon wallet-plin" aria-hidden="true">P</span>
+                  <span
+                    ><strong>Plin</strong
+                    ><small>Simula con un celular y un código ficticios</small></span
+                  >
+                  <span class="method-arrow" aria-hidden="true">→</span>
+                </label>
+              </fieldset>
+              <div class="accepted-cards" aria-label="Tarjetas admitidas">
+                <b>VISA</b><b class="mastercard">●● <span>mastercard</span></b>
+              </div>
+              <button class="btn btn-primary full checkout-pay" type="submit">
+                Continuar <span aria-hidden="true">→</span>
+              </button>
             </form>
-            <form th:action="@{/pagos/checkout/{id}(id=${order.id})}" method="post">
-              <input type="hidden" name="outcome" value="failed" />
-              <button class="btn btn-secondary" type="submit">Cancelar pago</button>
+            <form
+              th:if="${paymentMethod != null}"
+              th:with="card=${paymentMethod == 'credit' or paymentMethod == 'debit'}"
+              class="checkout-card-form"
+              th:action="@{/pagos/checkout/{id}(id=${order.id})}"
+              method="post"
+              autocomplete="off"
+            >
+              <input type="hidden" name="method" th:value="${paymentMethod}" />
+              <div class="selected-method">
+                <strong th:text="${paymentMethodLabel}"></strong>
+                <a th:href="@{/pagos/checkout/{id}(id=${order.id})}">Cambiar método de pago</a>
+              </div>
+              <div class="checkout-demo-tools">
+                <h3>Prueba tu compra</h3>
+                <p>Elige un escenario para cargar los datos ficticios. Después confirma el pago.</p>
+                <div class="checkout-demo-actions">
+                  <button
+                    type="button"
+                    th:each="credential : ${demoCredentials}"
+                    th:attr="data-demo-credential=${credential.id},data-identifier=${credential.identifier},data-holder=${credential.holder},data-expiry=${credential.expiry},data-secret=${credential.secret},data-outcome=${credential.outcome}"
+                    th:text="${credential.approved() ? '✓ Cargar pago aprobado' : '× Cargar pago rechazado'}"
+                  ></button>
+                </div>
+                <details>
+                  <summary>Ver datos para completar manualmente</summary>
+                  <div class="demo-credential-details" th:each="credential : ${demoCredentials}">
+                    <strong
+                      th:text="${credential.approved() ? 'Pago aprobado' : 'Pago rechazado'}"
+                    ></strong>
+                    <dl>
+                      <dt th:text="${card ? 'Tarjeta ficticia' : 'Celular ficticio'}"></dt>
+                      <dd th:text="${credential.displayIdentifier()}"></dd>
+                      <dt th:if="${card}">Titular / Vencimiento</dt>
+                      <dd
+                        th:if="${card}"
+                        th:text="${credential.holder + ' · ' + credential.expiry}"
+                      ></dd>
+                      <dt th:text="${card ? 'CVV de prueba' : 'Código de prueba'}"></dt>
+                      <dd th:text="${credential.secret}"></dd>
+                    </dl>
+                  </div>
+                </details>
+                <p
+                  class="checkout-demo-feedback"
+                  data-demo-feedback
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+              <div th:if="${card}">
+                <div class="field">
+                  <label for="cardNumber">Número de tarjeta</label>
+                  <input
+                    id="cardNumber"
+                    name="cardNumber"
+                    inputmode="numeric"
+                    maxlength="19"
+                    placeholder="0000 0000 0000 0000"
+                    required
+                    aria-describedby="cardHint"
+                  />
+                </div>
+                <div class="field">
+                  <label for="cardHolder">Nombre del titular</label>
+                  <input
+                    id="cardHolder"
+                    name="cardHolder"
+                    maxlength="100"
+                    placeholder="APRO o FUND"
+                    required
+                  />
+                </div>
+                <div class="checkout-input-row">
+                  <div class="field">
+                    <label for="expiry">Vencimiento</label>
+                    <input
+                      id="expiry"
+                      name="expiry"
+                      inputmode="numeric"
+                      maxlength="5"
+                      pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                      placeholder="MM/AA"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="cvv">Código de seguridad</label>
+                    <input
+                      id="cvv"
+                      name="cvv"
+                      type="password"
+                      inputmode="numeric"
+                      maxlength="3"
+                      pattern="[0-9]{3}"
+                      placeholder="CVV"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+              <div th:unless="${card}" class="checkout-wallet-fields">
+                <div class="wallet-demo-instructions">
+                  <strong th:text="${paymentMethodLabel + ' de demostración'}"></strong>
+                  <p>
+                    Usa el celular y el código de prueba que aparecen arriba. No abras tu aplicación
+                    bancaria ni realices transferencias.
+                  </p>
+                </div>
+                <div class="field">
+                  <label for="phone">Celular de prueba</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="9[0-9]{8}"
+                    minlength="9"
+                    maxlength="9"
+                    placeholder="900000001"
+                    required
+                    aria-describedby="wallet-hint"
+                  />
+                </div>
+                <div class="field">
+                  <label for="code">Código de aprobación de prueba</label>
+                  <input
+                    id="code"
+                    name="code"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    minlength="6"
+                    maxlength="6"
+                    placeholder="6 dígitos ficticios"
+                    required
+                    aria-describedby="wallet-hint"
+                  />
+                </div>
+                <p id="wallet-hint" class="checkout-fineprint">
+                  El código es ficticio y fijo para esta simulación. No uses códigos ni claves de
+                  tus aplicaciones reales.
+                </p>
+              </div>
+              <button class="btn btn-primary full checkout-pay" type="submit">
+                Confirmar y pagar
+                <span th:text="${'S/ ' + #numbers.formatDecimal(order.amount,1,2)}"></span>
+              </button>
+              <p id="cardHint" class="checkout-fineprint">
+                Usa únicamente las credenciales de prueba mostradas. No ingreses datos reales.
+              </p>
             </form>
-          </div>
-        </section>
+            <div class="checkout-test-note">
+              <span aria-hidden="true">ⓘ</span>
+              <p>
+                <strong>Estás en el entorno de prueba.</strong> No se realizan cobros reales. Los
+                datos que ingreses no se guardan; solo se valida la coincidencia con nuestras
+                credenciales ficticias.
+              </p>
+            </div>
+            <form
+              class="checkout-cancel"
+              th:action="@{/pagos/checkout/{id}(id=${order.id})}"
+              method="post"
+            >
+              <input type="hidden" name="outcome" value="cancel" /><button type="submit">
+                Cancelar pago
+              </button>
+            </form>
+          </section>
+          <aside class="checkout-summary" aria-label="Resumen de tu compra">
+            <div class="checkout-plan-card">
+              <span class="eyebrow">TU MEMBRESÍA IMPERIO</span>
+              <span class="checkout-plan-monogram" aria-hidden="true">IG</span>
+              <h2 th:text="${order.plan.name}"></h2>
+              <p
+                th:text="${order.months + (order.months == 1 ? ' mes de entrenamiento' : ' meses de entrenamiento')}"
+              ></p>
+              <span class="checkout-plan-tag">ACCESO A TODAS LAS SEDES</span>
+            </div>
+            <div class="checkout-summary-body">
+              <h3>Resumen de compra</h3>
+              <dl class="checkout-lines">
+                <dt>Operación</dt>
+                <dd th:text="${order.kind == 'COMPRA' ? 'Compra de membresía' : 'Renovación'}"></dd>
+                <dt>Cantidad</dt>
+                <dd>1 membresía</dd>
+                <dt>Moneda</dt>
+                <dd>Soles (PEN)</dd>
+              </dl>
+              <div class="checkout-total">
+                <span>Total a pagar</span
+                ><strong th:text="${'S/ ' + #numbers.formatDecimal(order.amount,1,2)}"></strong>
+              </div>
+              <p class="checkout-fineprint">Importe final, incluye IGV.</p>
+              <div class="checkout-receipt-promise">
+                <span aria-hidden="true">▤</span>
+                <p>
+                  <strong>Tu boleta, al instante</strong><br />Después del pago aprobado podrás ver
+                  el detalle de tu compra e imprimirlo o guardarlo como PDF.
+                </p>
+              </div>
+              <p class="checkout-fineprint">La membresía se activa cuando se confirma el pago.</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
     <footer th:replace="~{fragments :: footer}"></footer>
     <div th:replace="~{fragments :: accessibility}"></div>
+    <script src="/js/payment-checkout.js" defer></script>
   </body>
 </html>

@@ -19,6 +19,31 @@ Las escrituras de agenda, disponibilidad, equipo, reservas y acreditación de pa
 
 ## Configurar Mercado Pago
 
+Para desplegar y conectar el proveedor, sigue la [guía de Render y Mercado Pago](RENDER_MERCADOPAGO.md).
+
+### Probar una tarjeta en localhost
+
+Ejecuta el JAR con `java -jar target/imperio-gym-1.0.0.jar --spring.profiles.active=local,payment-test`.
+Este perfil explícito habilita el simulador local y desactiva la conexión a Mercado Pago.
+El servidor genera automáticamente una clave interna efímera de firma y usa identificadores
+ficticios de vendedor y aplicación. No son credenciales válidas de Mercado Pago.
+
+Registra una cuenta, selecciona un plan y pulsa **Continuar al pago** en el resumen.
+El servidor prepara una única orden pendiente y redirige directamente a la pasarela.
+Elige tarjeta de crédito o débito y completa los datos. **Mi cuenta** permite retomar pagos pendientes.
+Usa Mastercard `5031 7557 3453 0604`, CVV `123`, vencimiento `11/30` (o un mes futuro
+para este simulador local), y titular `APRO` para aprobar o `FUND`/`OTHE` para rechazar.
+También se acepta la tarjeta ficticia Visa `4009 1753 3280 6176`, con el mismo CVV y vencimiento.
+Los datos de prueba se entregan al operador y no se muestran en el formulario del cliente.
+El servidor valida los datos y no almacena número ni CVV.
+La aprobación activa únicamente la membresía de la base local; no hay cobro real y el comprobante
+es de demostración, sin validez tributaria. El perfil local pierde sus datos al reiniciarse.
+
+Para probar contra el proveedor, inicia sin `payment-test` y configura las credenciales oficiales
+obtenidas en tu propia aplicación de Mercado Pago. Este repositorio no crea cuentas ni tokens
+oficiales del proveedor. Las tarjetas publicadas se consultan en
+[pruebas de Checkout Pro](https://www.mercadopago.com.pe/developers/es/docs/checkout-pro-orders/integration-test/test-purchase-with-card).
+
 La integración utiliza **Checkout Pro con Orders API**. El servidor crea la orden con `POST /v1/orders` y el usuario paga en el checkout alojado por Mercado Pago; la aplicación no recopila tarjetas.
 
 1. Crear una aplicación de Checkout Pro y obtener credenciales del entorno elegido. Empezar con cuentas y credenciales de prueba de esa aplicación.
@@ -35,7 +60,7 @@ La integración utiliza **Checkout Pro con Orders API**. El servidor crea la ord
 
 3. En Mercado Pago, configurar el webhook de **Order (Mercado Pago)** para `https://TU-DOMINIO/webhooks/mercadopago`. Se aceptan las notificaciones `order` y `orders_v2`. La configuración se realiza en la aplicación de Mercado Pago: no basta con configurar las URLs de retorno.
 4. Reiniciar el servicio y comprobar que el panel indica que Mercado Pago está habilitado. `localhost` no es accesible para las notificaciones del proveedor; para probarlas se necesita una URL pública HTTPS o un túnel HTTPS configurado por el operador.
-5. Desde una cuenta de socio, seleccionar el plan y registrar la solicitud. En Mi cuenta, pulsar **Pagar con Mercado Pago**. Volver del checkout no acredita nada por sí solo.
+5. Desde una cuenta de socio, seleccionar el plan y pulsar **Continuar al pago** en el resumen. Se abre directamente el checkout oficial. Mi cuenta permite retomar pagos pendientes. Volver del checkout no acredita nada por sí solo.
 6. Probar pago aprobado, pendiente, rechazado, importe incorrecto, moneda incorrecta, firma inválida, repetición del mismo evento y reembolso. Confirmar el resultado real en Mercado Pago y en la base de datos antes de habilitar cobros de producción.
 
 Spring Boot no carga `.env` por sí solo. El Blueprint conserva `MERCADOPAGO_ENABLED=false` hasta que el operador configure las credenciales y habilite la integración.

@@ -101,7 +101,8 @@
                       th:action="@{/pagos/iniciar/{id}(id=${intent.id})}"
                       method="post"
                     >
-                      <button type="submit" class="btn btn-primary">Pagar con Mercado Pago</button>
+                        <button type="submit" class="btn btn-primary"
+                          th:text="${paymentSimulator ? 'Pagar con tarjeta de prueba' : 'Pagar con Mercado Pago'}">Pagar con Mercado Pago</button>
                     </form>
                     <span th:unless="${paymentReady}"
                       >Pago en línea pendiente de configuración</span

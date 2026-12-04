@@ -129,6 +129,25 @@ class MercadoPagoTest {
     }
 
     @Test
+    void officialCheckoutRedirectsDirectlyFromPurchaseSummaryAndAccount() throws Exception {
+        when(gateway.createOrder(any())).thenReturn(data(intent.id, "created", "created"));
+        String checkout = "https://www.mercadopago.com.pe/checkout/v1/redirect?order_id=ORDTST123ABC";
+        when(gateway.checkoutUrl(any())).thenReturn(checkout);
+        var session = new org.springframework.mock.web.MockHttpSession();
+        session.setAttribute("selectedPlan", "monthly");
+        mvc.perform(post("/compras").session(session).with(csrf())
+            .with(user(member.email).roles("MEMBER"))).andExpect(redirectedUrl(checkout));
+        mvc.perform(post("/pagos/iniciar/" + intent.id).with(csrf())
+            .with(user(member.email).roles("MEMBER"))).andExpect(redirectedUrl(checkout));
+        verify(gateway, times(1)).createOrder(any());
+        assertThat(memberships.count()).isZero();
+        mvc.perform(get("/pagos/checkout/" + intent.id).with(user(member.email).roles("MEMBER")))
+            .andExpect(status().isNotFound());
+        mvc.perform(post("/pagos/checkout/" + intent.id).with(csrf())
+            .with(user(member.email).roles("MEMBER"))).andExpect(status().isNotFound());
+    }
+
+    @Test
     void invalidSignaturesDoNotCallProvider() throws Exception {
         mvc
             .perform(

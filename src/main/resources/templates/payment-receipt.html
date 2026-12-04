@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <article th:fragment="receipt" class="purchase-receipt" aria-label="Boleta de tu compra">
+      <div class="receipt-topline"></div>
+      <header class="receipt-header">
+        <div class="receipt-brand"><span class="logo-mark">I</span><div><strong>IMPERIO <b>GYM</b></strong><small>Fuerza · Energía · Comunidad</small></div></div>
+        <div class="receipt-document"><span class="eyebrow">TU COMPRA, EN DETALLE</span><h2 th:text="${receipt.documentTitle}"></h2>
+          <span class="receipt-paid">✓ PAGADO</span></div>
+      </header>
+      <div class="receipt-meta">
+        <div><span>CLIENTE</span><strong th:text="${receipt.customerName}"></strong><p th:text="${receipt.customerEmail}"></p></div>
+        <div><span>FECHA DE PAGO</span><strong th:text="${receipt.issuedAt}"></strong><p>Hora de Lima, Perú</p></div>
+        <div><span>NÚMERO DE BOLETA INTERNA</span><strong class="receipt-code" th:text="${receipt.seriesNumber}"></strong></div>
+      </div>
+      <div class="receipt-purchase">
+        <span class="receipt-item-icon" aria-hidden="true">IG</span>
+        <div><span class="eyebrow" th:text="${order.kind == 'COMPRA' ? 'MEMBRESÍA ADQUIRIDA' : 'RENOVACIÓN ADQUIRIDA'}"></span>
+          <h3 th:text="${order.plan.name}"></h3><p th:text="${order.months + (order.months == 1 ? ' mes de acceso a todas las sedes' : ' meses de acceso a todas las sedes')}"></p>
+          <span class="receipt-quantity">Cantidad: 1 · Servicio de membresía</span></div>
+        <strong class="receipt-item-total" th:text="${'S/ ' + #numbers.formatDecimal(receipt.total,1,2)}"></strong>
+      </div>
+      <div class="receipt-validity" th:if="${order.membershipStart != null and order.membershipEnd != null}">
+        <div><span>INICIO DE VIGENCIA</span><strong th:text="${#temporals.format(order.membershipStart,'dd/MM/yyyy')}"></strong></div>
+        <span aria-hidden="true">→</span>
+        <div><span>VÁLIDA HASTA</span><strong th:text="${#temporals.format(order.membershipEnd,'dd/MM/yyyy')}"></strong></div>
+      </div>
+      <div class="receipt-breakdown">
+        <div><span class="receipt-label">DETALLE DEL SERVICIO</span><p th:text="${receipt.itemDescription}"></p>
+          <span class="receipt-label">OPERACIÓN</span><p class="receipt-code" th:text="${receipt.operationCode}"></p>
+          <p th:text="${paymentSimulator ? order.paymentMethodLabel + ' · Pago de prueba · Sin cobro real' : receipt.paymentMethod + ' · ' + receipt.currencyLabel}"></p></div>
+        <dl><dt>Subtotal</dt><dd th:text="${'S/ ' + #numbers.formatDecimal(receipt.subtotal,1,2)}"></dd>
+          <dt>IGV incluido (18%)</dt><dd th:text="${'S/ ' + #numbers.formatDecimal(receipt.igv,1,2)}"></dd>
+          <dt class="receipt-total-label">TOTAL PAGADO</dt><dd class="receipt-grand-total" th:text="${'S/ ' + #numbers.formatDecimal(receipt.total,1,2)}"></dd></dl>
+      </div>
+      <div class="receipt-words" th:text="${receipt.amountInWords}"></div>
+      <footer class="receipt-footer"><strong>Gracias por ser parte de Imperio Gym.</strong><p>Conserva esta boleta como constancia de tu compra.</p>
+        <p class="receipt-legal">Comprobante interno de pago. No constituye un comprobante tributario emitido ante SUNAT.</p>
+        <p th:if="${paymentSimulator}" class="receipt-legal">Operación de prueba: no se realizó un cobro real.</p></footer>
+    </article>
+  </body>
+</html>

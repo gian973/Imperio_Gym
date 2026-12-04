@@ -70,6 +70,16 @@ public class PaymentFulfillmentService {
         return orders.saveAndFlush(order);
     }
 
+    @Transactional
+    public void recordSimulationMethod(String email, UUID id, String method) {
+        if (!gateway.simulatorMode()) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        guard.lock();
+        PaymentOrder order = own(email, id);
+        if (order.paidAt == null && Set.of("CREADA", "PENDIENTE").contains(order.status)) {
+            order.paymentMethod = method;
+        }
+    }
+
     public void verify(PaymentOrder order, JsonNode data) {
         try {
             if (

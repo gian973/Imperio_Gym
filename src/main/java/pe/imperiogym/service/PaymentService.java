@@ -30,6 +30,14 @@ public class PaymentService {
         return gateway.simulatorMode();
     }
 
+    public String checkoutDestination(PaymentOrder order) {
+        if (order.paidAt == null && order.checkoutUrl != null &&
+            Set.of("CREADA", "PENDIENTE").contains(order.status)) {
+            return simulatorMode() ? "/pagos/checkout/" + order.id : order.checkoutUrl;
+        }
+        return "/pagos/" + order.id;
+    }
+
     public PaymentOrder own(String email, UUID id) {
         return fulfillment.own(email, id);
     }
@@ -48,7 +56,7 @@ public class PaymentService {
         return fulfillment.own(email, order.id);
     }
 
-    public PaymentOrder simulatePayment(String email, UUID orderId, String outcome) {
+    public PaymentOrder simulatePayment(String email, UUID orderId, String outcome, String method) {
         if (!gateway.simulatorMode()) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         PaymentOrder order = own(email, orderId);
         if (
@@ -56,6 +64,7 @@ public class PaymentService {
             order.paidAt != null ||
             !Set.of("CREADA", "PENDIENTE").contains(order.status)
         ) return order;
+        fulfillment.recordSimulationMethod(email, orderId, method);
         gateway.resolveSimulatedOrder(order, outcome);
         String requestId = UUID.randomUUID().toString();
         String signature = signWebhook(order.providerId, requestId);

@@ -1,18 +1,18 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
   <head th:replace="~{fragments :: head('Preferencias')}"></head>
   <body>
     <header th:replace="~{fragments :: header}"></header>
-    <main id="main" tabindex="-1" class="portal-page">
+    <main id="main" tabindex="-1" class="portal-page preferences-page">
       <div class="portal-container">
         <div th:replace="~{fragments :: portalNav('preferencias')}"></div>
         <div th:replace="~{fragments :: messages}"></div>
-        <div class="narrow-content">
-          <div class="page-title">
+        <div class="preferences-content">
+          <div class="page-title preferences-title">
             <div>
-              <span class="eyebrow">PREFERENCIAS</span>
-              <h1>Recordatorios de vencimiento</h1>
-              <p>WhatsApp es un apoyo opcional. Todas las gestiones continúan dentro del portal.</p>
+              <span class="eyebrow">A TU MANERA</span>
+              <h1>Tus preferencias</h1>
+              <p>Concéntrate en entrenar. Elige cómo quieres recordar tu próxima renovación.</p>
             </div>
           </div>
           <form
@@ -30,36 +30,119 @@
             >
               <p th:each="e : ${#fields.allErrors()}" th:text="${e}"></p>
             </div>
-            <h2>Recordatorios por WhatsApp</h2>
-            <label class="check-row"
-              ><input th:field="*{whatsapp}" type="checkbox" />Quiero recibir recordatorios cuando
-              la integración está disponible</label
-            ><label class="field"
-              >Número de WhatsApp<input
-                th:field="*{phone}"
-                th:attr="aria-invalid=${#fields.hasErrors('phone')},aria-describedby=${#fields.hasAnyErrors() ? 'form-errors' : null}"
-                type="tel"
-                placeholder="+51987654321"
-                maxlength="20"
-                aria-describedby="phone-hint"
-            /></label>
-            <p class="field-hint" id="phone-hint">Formato: +51 seguido de 9 dígitos.</p>
-            <fieldset>
-              <legend>¿Cuándo quieres recibirlos?</legend>
-              <label class="check-row"
-                ><input th:field="*{notice7}" type="checkbox" />7 días antes</label
-              ><label class="check-row"
-                ><input th:field="*{notice1}" type="checkbox" />1 día antes</label
-              >
-            </fieldset>
-            <div class="integration-note">
-              <p>
-                <b>Pendiente de integración con WhatsApp.</b> Puedes guardar tus preferencias, pero
-                todavía no se envían mensajes ni se programan recordatorios.
-              </p>
+            <div class="preferences-card-heading">
+              <span class="preferences-icon" aria-hidden="true">
+                <svg
+                  width="25"
+                  height="25"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5Z" />
+                  <path d="M8 9h8M8 13h5" />
+                </svg>
+              </span>
+              <div>
+                <h2>Recordatorios por WhatsApp</h2>
+                <p>Un aviso a tiempo para seguir con tu rutina.</p>
+              </div>
+              <span class="preferences-badge">Próximamente</span>
             </div>
-            <button class="btn btn-primary full" type="submit">Guardar preferencias</button>
+            <div class="preferences-card-body">
+              <label class="preferences-opt-in">
+                <span
+                  ><strong>Recibir recordatorios</strong
+                  ><small>Quiero recibir avisos cuando el servicio esté disponible.</small></span
+                >
+                <input th:field="*{whatsapp}" type="checkbox" />
+                <span class="preferences-switch" aria-hidden="true"></span>
+              </label>
+              <section class="preferences-section" aria-labelledby="contact-title">
+                <h3 id="contact-title">
+                  <span class="preferences-step" aria-hidden="true">01</span> Tu número de contacto
+                </h3>
+                <div class="field">
+                  <label for="phone">Número de WhatsApp</label>
+                  <input
+                    th:field="*{phone}"
+                    th:attr="aria-invalid=${#fields.hasErrors('phone')},aria-describedby=${#fields.hasErrors('phone') ? 'phone-hint phone-error' : 'phone-hint'}"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    placeholder="+51987654321"
+                    maxlength="20"
+                  />
+                  <p class="field-hint" id="phone-hint">
+                    Incluye +51 seguido de los 9 dígitos de tu celular.
+                  </p>
+                  <p
+                    id="phone-error"
+                    class="field-error"
+                    th:if="${#fields.hasErrors('phone')}"
+                    th:errors="*{phone}"
+                  ></p>
+                </div>
+              </section>
+              <fieldset class="preferences-section preferences-timing">
+                <legend>
+                  <span class="preferences-step" aria-hidden="true">02</span> ¿Cuándo quieres
+                  recibirlos?
+                </legend>
+                <p class="preferences-section-hint">Puedes elegir uno o ambos recordatorios.</p>
+                <div class="preferences-options">
+                  <label class="preferences-option">
+                    <input th:field="*{notice7}" type="checkbox" />
+                    <span
+                      ><strong>7 días antes</strong
+                      ><small>Organiza tu próxima renovación con tiempo.</small></span
+                    >
+                  </label>
+                  <label class="preferences-option">
+                    <input th:field="*{notice1}" type="checkbox" />
+                    <span
+                      ><strong>1 día antes</strong
+                      ><small>Un último aviso antes del vencimiento.</small></span
+                    >
+                  </label>
+                </div>
+              </fieldset>
+              <div class="preferences-notice">
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6m0-10v2" />
+                </svg>
+                <p>
+                  <strong>Estamos preparando este servicio</strong
+                  ><span
+                    >Puedes guardar tus preferencias. Por ahora no se envían mensajes ni se
+                    programan recordatorios.</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="preferences-card-footer">
+              <p>Puedes cambiar tus preferencias cuando quieras.</p>
+              <button class="btn btn-primary" type="submit">
+                Guardar preferencias <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </form>
+          <p class="preferences-footnote">
+            WhatsApp es opcional. Tu membresía y tus gestiones siempre están disponibles en el
+            portal.
+          </p>
         </div>
       </div>
     </main>

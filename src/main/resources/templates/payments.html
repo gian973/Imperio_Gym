@@ -24,6 +24,7 @@
                   <th>Plan</th>
                   <th>Total</th>
                   <th>Estado</th>
+                  <th>Método</th>
                   <th>Vigencia acreditada</th>
                   <th>Detalle</th>
                 </tr>
@@ -36,13 +37,14 @@
                   <td th:text="${o.plan.name}"></td>
                   <td th:text="${'S/ ' + o.amount}"></td>
                   <td th:text="${o.status}"></td>
+                  <td th:text="${o.paymentMethodLabel}"></td>
                   <td
                     th:text="${o.membershipEnd != null ? #temporals.format(o.membershipEnd,'dd/MM/yyyy') : 'Pendiente'}"
                   ></td>
                   <td>
                     <a
                       class="btn btn-secondary"
-                      th:href="@{/pagos/{id}(id=${o.id})}"
+                      th:href="${o.status == 'PAGADA' ? '/pagos/' + o.id + '/boleta' : '/pagos/' + o.id}"
                       th:text="${o.status == 'PAGADA' ? 'Ver boleta' : 'Ver pago'}"
                       >Ver pago</a
                     >

@@ -35,6 +35,7 @@ class MercadoPagoGatewayContractTest {
             "javascript:alert(1)",
             "https://www.mercadopago.com.pe/checkout/v1/redirect?order_id=OTHER",
             "http://www.mercadopago.com.pe/checkout/v1/redirect?order_id=ORDTST123ABC",
+            "https://www.mercadopago.com.pe/checkout/v1/redirect?order_id=ORDTST123ABC#other",
         }) {
             body.put("checkout_url", url);
             assertThatThrownBy(() -> gateway(true).checkoutUrl(body)).isInstanceOf(
@@ -69,6 +70,17 @@ class MercadoPagoGatewayContractTest {
                 mapper
             ).ready()
         ).isFalse();
+    }
+
+    @Test
+    void returnBaseUrlMustBeAnHttpsOrigin() {
+        for (String url : new String[] {
+            "https://gym.example.test/path", "https://gym.example.test#fragment",
+            "https://gym.example.test?query=value", "https://user:password@gym.example.test"
+        }) {
+            assertThat(new MercadoPagoGateway(true, "token", "secret", url, "123", "456", mapper).ready())
+                .isFalse();
+        }
     }
 
     @Test

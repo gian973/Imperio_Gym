@@ -1482,6 +1482,26 @@ fieldset legend {
 .test-cards p {
   margin: 0;
 }
+.payment-method-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  margin: 12px 0;
+  border: 1px solid #c9cdd1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.payment-method-option:has(input:checked) {
+  border-color: #ed2024;
+  background: #fff5f5;
+}
+.payment-method-option input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #ed2024;
+}
 .pay-button {
   min-height: 50px;
   background: #151719;

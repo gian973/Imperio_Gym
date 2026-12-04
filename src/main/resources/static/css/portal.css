@@ -1060,3 +1060,316 @@ dialog::backdrop {
     margin: 0;
   }
 }
+
+/* Member reminder preferences */
+.preferences-content {
+  max-width: 880px;
+  margin: 0 auto;
+}
+.preferences-title {
+  margin-bottom: 28px;
+}
+.preferences-title h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 12px;
+}
+.preferences-title p {
+  max-width: 640px;
+}
+.preferences-page .preferences-card {
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 4%);
+  overflow: hidden;
+}
+.preferences-card > .error-summary {
+  margin: 24px;
+}
+.preferences-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--line);
+}
+.preferences-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--accent-dark);
+}
+.preferences-card-heading h2 {
+  margin: 0 0 4px;
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+.preferences-card-heading p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.preferences-badge {
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.preferences-card-body {
+  padding: 28px 32px;
+}
+.preferences-opt-in {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--soft);
+}
+.preferences-opt-in > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.preferences-opt-in strong,
+.preferences-option strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.preferences-opt-in small,
+.preferences-option small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.preferences-opt-in input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.preferences-switch {
+  display: block;
+  flex-shrink: 0;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  background: #767b82;
+  border: 1px solid transparent;
+  border-radius: 24px;
+}
+.preferences-switch::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+}
+.preferences-opt-in input:checked ~ .preferences-switch {
+  background: var(--accent);
+}
+.preferences-opt-in input:checked ~ .preferences-switch::after {
+  transform: translateX(20px);
+}
+.preferences-opt-in:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.preferences-page .preferences-section {
+  margin: 28px 0 0;
+  padding: 0;
+}
+.preferences-section h3,
+.preferences-section legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.preferences-step {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+.preferences-section .field {
+  margin: 18px 0 0;
+}
+.preferences-section .field label {
+  font-size: 0.8rem;
+}
+.preferences-section .field input {
+  border-radius: 8px;
+  max-width: 440px;
+  min-height: 50px;
+}
+.preferences-section .field-hint {
+  margin: 0;
+  font-weight: 400;
+}
+.preferences-section-hint {
+  margin: 10px 0 16px;
+  font-size: 0.825rem;
+  color: var(--muted);
+}
+.preferences-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.preferences-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.preferences-option input {
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+.preferences-option:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 4%, var(--paper));
+}
+.preferences-option:hover {
+  border-color: var(--accent);
+}
+.preferences-option:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.preferences-notice {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.preferences-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.preferences-notice p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.preferences-notice strong,
+.preferences-notice span {
+  display: block;
+}
+.preferences-notice strong {
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.preferences-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 32px;
+  border-top: 1px solid var(--line);
+}
+.preferences-card-footer p {
+  margin: 0;
+  max-width: 240px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.preferences-card-footer .btn {
+  gap: 18px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+.preferences-footnote {
+  max-width: 600px;
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .preferences-card-heading {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    padding: 22px;
+    gap: 12px;
+  }
+  .preferences-card-heading > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .preferences-card-heading h2 {
+    font-size: 1.35rem;
+  }
+  .preferences-badge {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .preferences-card-body {
+    padding: 22px;
+  }
+  .preferences-opt-in {
+    padding: 16px;
+    gap: 12px;
+  }
+  .preferences-options {
+    grid-template-columns: 1fr;
+  }
+  .preferences-card-footer {
+    flex-direction: column-reverse;
+    padding: 22px;
+    gap: 14px;
+  }
+  .preferences-card-footer .btn {
+    width: 100%;
+  }
+  .preferences-card-footer p {
+    max-width: none;
+    text-align: center;
+  }
+}
+@media (forced-colors: active) {
+  .preferences-switch {
+    border-color: ButtonText;
+  }
+  .preferences-switch::after {
+    background: ButtonText;
+  }
+  .preferences-opt-in input:checked ~ .preferences-switch {
+    background: Highlight;
+  }
+}

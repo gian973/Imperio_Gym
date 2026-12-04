@@ -30,6 +30,35 @@ $env:JAVA_HOME = Join-Path $PWD '.tools/jdk-25'
 & '.tools/apache-maven-3.9.11/bin/mvn.cmd' '-Dmaven.repo.local=.tools/m2' verify
 ```
 
+## Pasarela de pago simulada
+
+Consulta las tablas y los pasos de prueba en [README_CREDENCIALES_PAGO.md](README_CREDENCIALES_PAGO.md).
+
+Para probar la compra completa sin credenciales ni cobros reales:
+
+```powershell
+.\scripts\start-payment-demo.ps1
+```
+
+También puedes ejecutar `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local,payment-test"` con JDK 25. Detén cualquier instancia previa en el puerto 8080 antes de iniciar.
+
+Abre http://localhost:8080, crea una cuenta o inicia sesión, selecciona un plan y pulsa **Continuar al pago**. Elige **Yape**, **tarjeta de crédito o débito**, o **Plin**. Los botones **Cargar pago aprobado** y **Cargar pago rechazado** completan las credenciales ficticias consultadas en la base de datos; después pulsa **Confirmar y pagar**. También puedes ingresarlas manualmente.
+
+- Aprobado: activa la membresía de demostración y muestra una boleta imprimible sin validez tributaria.
+- Rechazado o cancelado: no activa una membresía y permite volver a intentar con una nueva orden.
+- Datos manuales: tarjeta `5031 7557 3453 0604`, titular `APRO` (aprobado) o `FUND` (rechazado), vencimiento `12/99`, CVV `123`. No uses tarjetas reales.
+
+| Método | Resultado | Celular ficticio | Código de prueba |
+| --- | --- | --- | --- |
+| Yape | Aprobado | `900000001` | `111111` |
+| Yape | Rechazado | `900000002` | `222222` |
+| Plin | Aprobado | `900000003` | `333333` |
+| Plin | Rechazado | `900000004` | `444444` |
+
+La tabla `gym.demo_payment_credentials` contiene solo credenciales ficticias públicas. Se inicializa al arrancar con el simulador habilitado, sin sobrescribir registros existentes. El servidor verifica el método y todos los datos contra esta tabla; un código incorrecto conserva la orden pendiente. Los códigos fijos no proceden de las aplicaciones reales de Yape o Plin. No abras esas aplicaciones ni realices transferencias para probar el portal. El historial y la boleta muestran el método utilizado.
+
+El perfil `payment-test`, combinado con `local`, conserva cuentas, credenciales ficticias, membresías y pagos en `data/payment-demo.mv.db`. El perfil `local` solo sigue usando su base en memoria independiente. Los datos enviados por el formulario no se almacenan: se comparan con las credenciales ficticias ya registradas. La simulación queda bloqueada en Render y no puede combinarse con Mercado Pago habilitado.
+
 ## Funciones y reglas
 
 - Inicio con imagen, tipografía, paleta, secciones y tres planes de la referencia: S/ 89.99, S/ 114.99 y S/ 179.99. Los precios y descuentos vienen de PostgreSQL.
@@ -79,6 +108,10 @@ La autenticación del socio pertenece a Spring Security; el navegador no usa la 
 Referencia: [cargas estándar de Supabase Storage](https://supabase.com/docs/guides/storage/uploads/standard-uploads).
 
 ## Render
+
+Para conectar pagos, sigue la [guía de Render y Mercado Pago](docs/RENDER_MERCADOPAGO.md).
+Incluye la plantilla `.env.render.example`, validación de configuración, Webhooks y la compra de prueba.
+El perfil `render` usa `RENDER_EXTERNAL_URL` automáticamente; los pagos quedan deshabilitados hasta configurar credenciales.
 
 1. Subir este repositorio a tu proveedor Git.
 2. Crear un Blueprint desde `render.yaml` o un Web Service con runtime Docker y el `Dockerfile` incluido.

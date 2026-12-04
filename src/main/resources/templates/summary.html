@@ -35,10 +35,13 @@
               <li>Gestión de tu membresía desde el portal</li>
             </ul>
             <div class="integration-note">
+              <p th:if="${paymentSimulator}">
+                <strong>Pago simulado, sin cobros reales.</strong> Podrás probar una tarjeta
+                ficticia aprobada o rechazada. Un pago aprobado activa tu membresía de demostración.
+              </p>
               <p>
-                <strong>Tu membresía se activa con el pago confirmado.</strong><br />Registra tu
-                solicitud y continúa con Mercado Pago desde Mi cuenta. El acceso se habilita cuando
-                el servidor verifica la acreditación.
+                <strong>Tu membresía se activa con el pago confirmado.</strong><br />Continúa a la
+                pasarela para elegir tu método de pago y completar la compra.
                 <span th:unless="${paymentReady}"
                   >Los pagos en línea aún no están habilitados en este entorno.</span
                 >
@@ -60,13 +63,13 @@
               <span>Total</span><strong th:text="'S/ ' + ${selected.price}"></strong>
             </div>
             <form th:action="@{/compras}" method="post">
-              <button class="btn btn-primary full" type="submit">
-                Registrar intención pendiente
+              <button class="btn btn-primary full" type="submit" th:disabled="${!paymentReady}">
+                Continuar al pago
               </button>
             </form>
             <p class="field-hint">
-              Registrar la solicitud no realiza un cobro. La vigencia se acredita al confirmar el
-              pago.
+              En el siguiente paso podrás elegir tu método de pago. Tu membresía se activará cuando
+              se confirme la operación.
             </p>
           </aside>
         </div>

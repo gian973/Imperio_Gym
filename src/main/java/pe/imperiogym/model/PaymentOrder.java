@@ -34,6 +34,19 @@ public class PaymentOrder {
 
     public String status = "CREADA";
 
+    @Column(name = "payment_method")
+    public String paymentMethod;
+
+    public String getPaymentMethodLabel() {
+        return switch (paymentMethod == null ? "" : paymentMethod) {
+            case "yape" -> "Yape";
+            case "plin" -> "Plin";
+            case "credit" -> "Tarjeta de crédito";
+            case "debit" -> "Tarjeta de débito";
+            default -> "Mercado Pago";
+        };
+    }
+
     @Column(name = "created_at")
     public Instant createdAt;
 

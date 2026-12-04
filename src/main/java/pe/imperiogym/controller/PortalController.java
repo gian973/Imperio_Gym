@@ -18,14 +18,17 @@ import pe.imperiogym.dto.Forms;
 import pe.imperiogym.model.FreezeRequest;
 import pe.imperiogym.model.Member;
 import pe.imperiogym.service.PortalService;
+import pe.imperiogym.service.PaymentService;
 
 @Controller
 public class PortalController {
 
     private final PortalService service;
+    private final PaymentService payments;
 
-    public PortalController(PortalService service) {
+    public PortalController(PortalService service, PaymentService payments) {
         this.service = service;
+        this.payments = payments;
     }
 
     @GetMapping("/")
@@ -124,16 +127,20 @@ public class PortalController {
             !(session.getAttribute("selectedPlan") instanceof String planId)
         ) return "redirect:/#planes";
         try {
-            service.purchase(
+            var intent = service.purchase(
                 service.member(principal.getName()).id,
                 planId,
                 Objects.toString(session.getAttribute("purchaseKind"), "COMPRA")
             );
+            if (payments.ready()) {
+                var order = payments.checkout(principal.getName(), intent.id);
+                return "redirect:" + payments.checkoutDestination(order);
+            }
             flash.addFlashAttribute(
                 "success",
                 "Solicitud registrada: PENDIENTE_DE_PAGO. Continúa al pago desde Mi cuenta cuando esté habilitado. La membresía se actualiza después de verificar la acreditación."
             );
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             flash.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/cuenta";

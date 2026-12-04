@@ -96,7 +96,9 @@ public class MercadoPagoGateway {
                 "https".equals(uri.getScheme()) &&
                 uri.getHost() != null &&
                 uri.getUserInfo() == null &&
-                uri.getQuery() == null
+                uri.getQuery() == null &&
+                uri.getFragment() == null &&
+                uri.getPath().isEmpty()
             );
         } catch (IllegalArgumentException e) {
             return false;
@@ -306,6 +308,7 @@ public class MercadoPagoGateway {
                 !"https".equals(uri.getScheme()) ||
                 !"www.mercadopago.com.pe".equals(uri.getHost()) ||
                 uri.getUserInfo() != null ||
+                uri.getFragment() != null ||
                 uri.getPort() != -1 ||
                 !"/checkout/v1/redirect".equals(uri.getPath()) ||
                 !Objects.equals(uri.getRawQuery(), "order_id=" + data.path("id").asText())

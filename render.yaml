@@ -6,6 +6,8 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /actuator/health
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_USERNAME
@@ -24,6 +26,8 @@ services:
         value: America/Lima
       - key: MERCADOPAGO_ENABLED
         value: "false"
+      - key: MERCADOPAGO_SIMULATOR
+        value: "false"
       - key: MERCADOPAGO_ACCESS_TOKEN
         sync: false
       - key: MERCADOPAGO_WEBHOOK_SECRET
@@ -32,5 +36,5 @@ services:
         sync: false
       - key: MERCADOPAGO_APPLICATION_ID
         sync: false
-      - key: PUBLIC_BASE_URL
-        sync: false
+      # PUBLIC_BASE_URL is optional: the app uses RENDER_EXTERNAL_URL by default.
+      # Set PUBLIC_BASE_URL in the dashboard if using a custom HTTPS domain.

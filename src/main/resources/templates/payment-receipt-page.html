@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Boleta de tu compra')}"></head>
+  <body class="payment-page receipt-page">
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="receipt-container">
+        <div class="receipt-toolbar no-print"><a class="back-link" th:href="@{/pagos/{id}(id=${order.id})}">← Volver a mi pago</a>
+          <button type="button" class="btn btn-primary" data-print-receipt>Imprimir / Guardar PDF</button></div>
+        <div th:replace="~{payment-receipt :: receipt}"></div>
+      </div>
+    </main>
+    <div th:replace="~{fragments :: accessibility}"></div>
+    <script src="/js/payment-status.js" type="module"></script>
+  </body>
+</html>
