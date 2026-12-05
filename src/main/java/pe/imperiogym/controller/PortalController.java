@@ -37,6 +37,11 @@ public class PortalController {
         return "home";
     }
 
+    @GetMapping("/accesibilidad-privacidad")
+    String accessibilityPrivacy() {
+        return "accessibility-privacy";
+    }
+
     @GetMapping("/seleccionar/{id}")
     String select(@PathVariable String id, HttpSession session, Principal principal) {
         service.plan(id);

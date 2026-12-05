@@ -288,6 +288,7 @@
         ><span class="logo-mark">I</span><span>IMPERIO <b>GYM</b></span></a
       >
       <p>Fuerza · Energía · Comunidad</p>
+      <a href="/accesibilidad-privacidad">Accesibilidad y privacidad</a>
       <span>© <span th:text="${today.year}"></span> Imperio Gym</span>
     </footer>
     <div th:fragment="accessibility">
@@ -351,6 +352,23 @@
         </form>
       </dialog>
       <div id="reading-guide" hidden aria-hidden="true"></div>
+      <nav class="mobile-bottom-nav no-print" aria-label="Navegación móvil rápida">
+        <a th:if="${!signedIn}" href="/#planes"><span>Planes</span></a>
+        <a th:if="${!signedIn}" href="/login"><span>Ingresar</span></a>
+        <a th:if="${!signedIn}" href="/registro"><span>Registro</span></a>
+
+        <a th:if="${signedIn and member.role == 'MEMBER'}" href="/cuenta"><span>Cuenta</span></a>
+        <a th:if="${signedIn and member.role == 'MEMBER'}" href="/clases"><span>Clases</span></a>
+        <a th:if="${signedIn and member.role == 'MEMBER'}" href="/pagos"><span>Pagos</span></a>
+
+        <a th:if="${signedIn and member.role != 'MEMBER'}" href="/continuar"><span>Panel</span></a>
+        <a th:if="${signedIn and member.role != 'MEMBER'}" href="/gestion/horarios"><span>Horarios</span></a>
+        <a th:if="${signedIn and member.role != 'MEMBER'}" href="/seguridad"><span>Seguridad</span></a>
+
+        <button type="button" data-open-accessibility aria-haspopup="dialog" aria-controls="access-dialog">
+          <span>Acceso</span>
+        </button>
+      </nav>
     </div>
   </body>
 </html>

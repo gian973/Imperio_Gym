@@ -421,4 +421,34 @@ class PortalIntegrationTest {
     void businessClockUsesLima() {
         assertThat(service.clock().getZone()).isEqualTo(ZoneId.of("America/Lima"));
     }
+
+    @Test
+    void publicAccessibilityPrivacyAndMobileAlternativeControlsAreAvailable() throws Exception {
+        mvc
+            .perform(get("/accesibilidad-privacidad"))
+            .andExpect(status().isOk())
+            .andExpect(
+                content().string(
+                    org.hamcrest.Matchers.allOf(
+                        org.hamcrest.Matchers.containsString("Declaración de Accesibilidad"),
+                        org.hamcrest.Matchers.containsString("29733"),
+                        org.hamcrest.Matchers.containsString("Parcialmente conforme")
+                    )
+                )
+            );
+        mvc
+            .perform(get("/"))
+            .andExpect(status().isOk())
+            .andExpect(
+                content().string(
+                    org.hamcrest.Matchers.allOf(
+                        org.hamcrest.Matchers.containsString("data-plan-carousel"),
+                        org.hamcrest.Matchers.containsString("data-carousel-prev"),
+                        org.hamcrest.Matchers.containsString("data-carousel-next"),
+                        org.hamcrest.Matchers.containsString("mobile-bottom-nav"),
+                        org.hamcrest.Matchers.containsString("/accesibilidad-privacidad")
+                    )
+                )
+            );
+    }
 }

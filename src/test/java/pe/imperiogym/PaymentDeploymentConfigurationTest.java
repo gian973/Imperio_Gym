@@ -31,6 +31,9 @@ class PaymentDeploymentConfigurationTest {
         env.setActiveProfiles("render");
         assertThatThrownBy(() -> PaymentDeploymentConfiguration.validate(env, gateway))
             .hasMessageContaining("SIMULATOR");
+        env.withProperty("mercadopago.simulator-in-render", "true");
+        assertThatCode(() -> PaymentDeploymentConfiguration.validate(env, gateway))
+            .doesNotThrowAnyException();
     }
 
     @Test

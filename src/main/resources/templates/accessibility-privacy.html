@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-PE" xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Accesibilidad y privacidad')}"></head>
+  <body>
+    <header th:replace="~{fragments :: header}"></header>
+    <main id="main" tabindex="-1" class="portal-page">
+      <div class="portal-container">
+        <div th:replace="~{fragments :: messages}"></div>
+        <div class="page-title">
+          <div>
+            <span class="eyebrow">TRANSPARENCIA · WCAG 2.1 AA · LEY N.° 29733</span>
+            <h1>Declaración de Accesibilidad y Privacidad</h1>
+            <p>
+              Compromiso de Imperio Gym con la accesibilidad digital, el diseño inclusivo y la
+              protección de datos personales.
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="/">Volver al inicio</a>
+        </div>
+
+        <section class="panel" aria-labelledby="decl-accesibilidad">
+          <span class="eyebrow">ACCESIBILIDAD WEB Y MÓVIL</span>
+          <h2 id="decl-accesibilidad">Declaración de Accesibilidad (WCAG 2.1 AA)</h2>
+          <p>
+            <strong>Estado de conformidad:</strong> <strong>Parcialmente conforme</strong> con las
+            Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 nivel AA y lineamientos de la
+            Ley N.° 29973 (Ley General de la Persona con Discapacidad).
+          </p>
+          <h3>Medidas implementadas en el portal</h3>
+          <ul class="benefit-list">
+            <li>
+              <strong>Panel de accesibilidad nativo:</strong> escala tipográfica (100 %, 125 %,
+              150 %), alto contraste claro/oscuro, cuatro perfiles de percepción del color, guía de
+              lectura, fuente de lectura fácil, resaltado de foco y controles grandes.
+            </li>
+            <li>
+              <strong>Navegación sin barreras ni dependencias:</strong> enlace para saltar al
+              contenido, orden lógico de foco por teclado, atributos ARIA en formularios/errores y
+              operación completa de formularios aun sin JavaScript.
+            </li>
+            <li>
+              <strong>Experiencia móvil adaptativa (Línea A):</strong> barra de acceso rápido
+              inferior pensada para uso a una mano y controles visibles equivalentes (<em
+                >Anterior</em
+              >
+              / <em>Siguiente</em>) para cada carrusel o gesto táctil.
+            </li>
+          </ul>
+          <h3>Limitaciones conocidas y plan de mejora</h3>
+          <ul class="benefit-list">
+            <li>
+              La validación integral con lectores de pantalla (NVDA / VoiceOver) en los flujos
+              recientes de pasarela y boleta se encuentra en fase de verificación final con
+              participantes.
+            </li>
+            <li>
+              Las preferencias de subtítulos y lengua de señas se conservan para futuros contenidos
+              audiovisuales; el portal actual no contiene audio ni video.
+            </li>
+            <li>
+              <strong>Canal de contacto:</strong> para reportar cualquier barrera de accesibilidad o
+              solicitar asistencia, escribe a <strong>accesibilidad@imperiogym.pe</strong> o
+              acércate a nuestras sedes de San Miguel, Pueblo Libre o Magdalena.
+            </li>
+          </ul>
+        </section>
+
+        <section class="panel" aria-labelledby="politica-privacidad">
+          <span class="eyebrow">PROTECCIÓN DE DATOS · LEY N.° 29733</span>
+          <h2 id="politica-privacidad">Política de Privacidad y Tratamiento de Datos</h2>
+          <p>
+            En cumplimiento de la <strong>Ley N.° 29733</strong> (Ley de Protección de Datos
+            Personales) y su Reglamento (<strong>D.S. N.° 016-2024-JUS</strong>), informamos los
+            datos recopilados por el portal de <strong>Imperio Gym S.A.C.</strong>:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría de dato</th>
+                  <th>Finalidad</th>
+                  <th>Protección aplicada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nombre, correo y contraseña</td>
+                  <td>Registro, autenticación y control de acceso por roles.</td>
+                  <td>
+                    Hash BCrypt (coste 12), cookies HttpOnly/SameSite, CSRF y sesiones invalidadas
+                    al desactivar cuenta.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Membresía, clases y órdenes</td>
+                  <td>Gestión de vigencia, reservas de horarios y comprobantes internos.</td>
+                  <td>
+                    Consultas aisladas por propietario autenticado; nunca se almacenan tarjetas ni
+                    CVV reales en la base de datos.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Motivo y sustento de congelamiento</td>
+                  <td>Evaluación de solicitudes por salud o viaje.</td>
+                  <td>
+                    Validación de formato binario, almacenamiento en bucket privado sin URL pública
+                    y descarga exclusiva del titular.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Teléfono WhatsApp (opcional)</td>
+                  <td>Preferencia futura de recordatorios de renovación.</td>
+                  <td>
+                    Consentimiento explícito mediante casilla opcional; actualmente no se realizan
+                    envíos automáticos.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="field-hint">
+            La base de datos utiliza cifrado TLS en transporte y aislamiento en esquema privado con
+            Row Level Security (RLS). Puedes ejercer tus derechos ARCO (Acceso, Rectificación,
+            Cancelación y Oposición) escribiendo a <strong>privacidad@imperiogym.pe</strong>.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: accessibility}"></div>
+  </body>
+</html>

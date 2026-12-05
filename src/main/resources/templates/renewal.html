@@ -19,10 +19,17 @@
         <div class="integration-note" th:if="${!hasMembership}">
           <p>Aún no tienes una membresía. <a href="/#planes">Selecciona tu primer plan</a>.</p>
         </div>
-        <div class="plan-grid" th:if="${hasMembership}">
-          <th:block th:each="plan : ${plans}"
-            ><article th:replace="~{fragments :: plan(${plan},true)}"></article
-          ></th:block>
+        <div class="plan-carousel" data-plan-carousel th:if="${hasMembership}">
+          <div class="plan-grid" tabindex="0" aria-label="Planes para renovar">
+            <th:block th:each="plan : ${plans}"
+              ><article th:replace="~{fragments :: plan(${plan},true)}"></article
+            ></th:block>
+          </div>
+          <div class="plan-carousel-controls" aria-label="Controles de planes">
+            <button type="button" class="btn btn-secondary" data-carousel-prev>← Anterior</button>
+            <span class="plan-carousel-status" data-carousel-status aria-live="polite">1 / 3</span>
+            <button type="button" class="btn btn-secondary" data-carousel-next>Siguiente →</button>
+          </div>
         </div>
       </div>
     </main>

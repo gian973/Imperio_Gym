@@ -18,17 +18,22 @@ public class PaymentDeploymentConfiguration {
     public static void validate(Environment environment, MercadoPagoGateway gateway) {
         boolean hosted = environment.acceptsProfiles(Profiles.of("render")) ||
             "true".equalsIgnoreCase(environment.getProperty("RENDER"));
-        boolean local = environment.acceptsProfiles(Profiles.of("local", "test"));
+        boolean local = environment.acceptsProfiles(Profiles.of("local", "test", "supabase-local"));
         boolean simulator = environment.getProperty("mercadopago.simulator", Boolean.class, false);
+        boolean simulatorInRender = environment.getProperty(
+            "mercadopago.simulator-in-render",
+            Boolean.class,
+            false
+        );
         boolean enabled = environment.getProperty("mercadopago.enabled", Boolean.class, false);
-        if (hosted && environment.acceptsProfiles(Profiles.of("local", "test", "payment-test"))) {
+        if (hosted && environment.acceptsProfiles(Profiles.of("local", "test", "payment-test", "supabase-local"))) {
             throw new IllegalStateException("Render no admite los perfiles local, test ni payment-test.");
-        }
-        if (simulator && (hosted || !local)) {
-            throw new IllegalStateException("MERCADOPAGO_SIMULATOR solo se permite en local o test.");
         }
         if (simulator && enabled) {
             throw new IllegalStateException("Desactiva MERCADOPAGO_SIMULATOR antes de habilitar Mercado Pago.");
+        }
+        if (simulator && ((hosted && !simulatorInRender) || (!hosted && !local))) {
+            throw new IllegalStateException("MERCADOPAGO_SIMULATOR solo se permite en local o test.");
         }
         if (enabled && !gateway.ready()) {
             throw new IllegalStateException(

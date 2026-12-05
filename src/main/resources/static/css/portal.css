@@ -1373,3 +1373,96 @@ dialog::backdrop {
     background: Highlight;
   }
 }
+
+.panel + .panel {
+  margin-top: 24px;
+}
+.mobile-bottom-nav,
+.plan-carousel-controls {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: var(--paper);
+    border-top: 2px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(18, 20, 22, 0.08);
+  }
+  .mobile-bottom-nav a,
+  .mobile-bottom-nav button {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .plan-carousel .plan-grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 4px 14px;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .plan-carousel .plan-card {
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: center;
+    transform: none;
+  }
+  .plan-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .plan-carousel-controls .btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+  }
+  .plan-carousel-status {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .access-dark .mobile-bottom-nav {
+    background: #141619;
+    border-top-color: #2f333a;
+  }
+  .access-dark .mobile-bottom-nav a,
+  .access-dark .mobile-bottom-nav button {
+    background: #1f2328;
+    border-color: #363b42;
+    color: #f4f5f6;
+  }
+}
+
+@media print {
+  .mobile-bottom-nav,
+  .plan-carousel-controls {
+    display: none !important;
+  }
+}

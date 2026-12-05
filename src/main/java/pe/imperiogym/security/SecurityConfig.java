@@ -58,6 +58,7 @@ public class SecurityConfig {
                     "/login",
                     "/registro",
                     "/seleccionar/**",
+                    "/accesibilidad-privacidad",
                     "/css/**",
                     "/js/**",
                     "/images/**",

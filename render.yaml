@@ -26,8 +26,11 @@ services:
         value: America/Lima
       - key: MERCADOPAGO_ENABLED
         value: "false"
+      # Demo académica: cambiar ambos a "false" y MERCADOPAGO_ENABLED a "true" para cobros reales.
       - key: MERCADOPAGO_SIMULATOR
-        value: "false"
+        value: "true"
+      - key: MERCADOPAGO_SIMULATOR_IN_RENDER
+        value: "true"
       - key: MERCADOPAGO_ACCESS_TOKEN
         sync: false
       - key: MERCADOPAGO_WEBHOOK_SECRET

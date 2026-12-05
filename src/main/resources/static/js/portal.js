@@ -62,9 +62,15 @@
       localStorage.setItem("imperio-accessibility", JSON.stringify(settings));
     } catch (_) {}
   }
-  open.addEventListener("click", () => {
+  let lastTrigger = open;
+  function openAccessDialog(trigger) {
+    lastTrigger = trigger || open;
     dialog.showModal();
-    open.setAttribute("aria-expanded", "true");
+    if (open) open.setAttribute("aria-expanded", "true");
+  }
+  open.addEventListener("click", () => openAccessDialog(open));
+  document.querySelectorAll("[data-open-accessibility]").forEach((btn) => {
+    btn.addEventListener("click", () => openAccessDialog(btn));
   });
   document.getElementById("access-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("keydown", (event) => {
@@ -84,7 +90,7 @@
   });
   dialog.addEventListener("close", () => {
     open.setAttribute("aria-expanded", "false");
-    open.focus();
+    (lastTrigger || open).focus();
   });
   form.addEventListener("change", () => {
     for (const key in defaults) {
@@ -117,5 +123,62 @@
         documentInput.files[0]?.name || "Ningún archivo seleccionado";
     });
   if (error) error.focus();
+
+  document.querySelectorAll("[data-plan-carousel]").forEach((carousel) => {
+    const grid = carousel.querySelector(".plan-grid");
+    const cards = [...carousel.querySelectorAll(".plan-card")];
+    const prev = carousel.querySelector("[data-carousel-prev]");
+    const next = carousel.querySelector("[data-carousel-next]");
+    const status = carousel.querySelector("[data-carousel-status]");
+    if (!grid || cards.length === 0 || !prev || !next || !status) return;
+    let index = 0;
+    let raf = 0;
+
+    function sync(active) {
+      index = Math.max(0, Math.min(cards.length - 1, active));
+      status.textContent = `${index + 1} / ${cards.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+    }
+
+    function goTo(target) {
+      const clamped = Math.max(0, Math.min(cards.length - 1, target));
+      const card = cards[clamped];
+      const left = card.offsetLeft - grid.offsetLeft;
+      grid.scrollTo({ left, behavior: "smooth" });
+      sync(clamped);
+    }
+
+    prev.addEventListener("click", () => goTo(index - 1));
+    next.addEventListener("click", () => goTo(index + 1));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(index - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(index + 1);
+      }
+    });
+    grid.addEventListener("scroll", () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const center = grid.scrollLeft + grid.clientWidth / 2;
+        let closest = 0;
+        let bestDist = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = card.offsetLeft - grid.offsetLeft + card.offsetWidth / 2;
+          const dist = Math.abs(center - cardCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            closest = i;
+          }
+        });
+        sync(closest);
+      });
+    });
+    sync(0);
+  });
+
   apply();
 })();
