@@ -64,10 +64,16 @@
               </thead>
               <tbody>
                 <tr th:each="b : ${bookings}">
-                  <td th:text="${b.schedule.name}"></td>
-                  <td th:text="${#temporals.format(b.schedule.date,'dd/MM/yyyy')}"></td>
-                  <td th:text="${#temporals.format(b.schedule.horaInicio,'HH:mm')}"></td>
-                  <td th:text="${b.status}"></td>
+                  <td><strong th:text="${b.schedule.name}"></strong></td>
+                  <td class="cell-nowrap" th:text="${#temporals.format(b.schedule.date,'dd/MM/yyyy')}"></td>
+                  <td class="cell-nowrap" th:text="${#temporals.format(b.schedule.horaInicio,'HH:mm')}"></td>
+                  <td>
+                    <span
+                      class="status"
+                      th:classappend="${b.status == 'CONFIRMADA' ? ' status-success' : ' status-danger'}"
+                      th:text="${b.status}"
+                    ></span>
+                  </td>
                   <td>
                     <form
                       th:if="${b.status == 'CONFIRMADA' and (b.schedule.date.isAfter(today) or (b.schedule.date.equals(today) and b.schedule.horaInicio.isAfter(nowTime)))}"

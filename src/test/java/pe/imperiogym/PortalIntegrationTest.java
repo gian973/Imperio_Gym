@@ -450,5 +450,16 @@ class PortalIntegrationTest {
                     )
                 )
             );
+        mvc
+            .perform(get("/cuenta").with(user(ana.email).roles("MEMBER")))
+            .andExpect(status().isOk())
+            .andExpect(
+                content().string(
+                    org.hamcrest.Matchers.allOf(
+                        org.hamcrest.Matchers.containsString("site-header-portal"),
+                        org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("class=\"portal-nav\""))
+                    )
+                )
+            );
     }
 }

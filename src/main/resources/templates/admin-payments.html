@@ -32,15 +32,37 @@
               </thead>
               <tbody>
                 <tr th:each="o : ${payments}">
-                  <td th:text="${o.member.name}"></td>
+                  <td><strong th:text="${o.member.name}"></strong></td>
                   <td th:text="${o.plan.name}"></td>
+                  <td>
+                    <span
+                      th:if="${o.status == 'PAGADA'}"
+                      class="cell-code"
+                      th:with="num=${T(pe.imperiogym.service.ReceiptSupport).seriesNumber(o.id)}"
+                      th:text="${num}"
+                      th:title="${num}"
+                    ></span>
+                    <span th:unless="${o.status == 'PAGADA'}">—</span>
+                  </td>
+                  <td>
+                    <span
+                      th:if="${o.providerId != null}"
+                      class="cell-code"
+                      th:text="${o.providerId}"
+                      th:title="${o.providerId}"
+                    ></span>
+                    <span th:if="${o.providerId == null}">—</span>
+                  </td>
+                  <td class="cell-amount" th:text="${'S/ ' + o.amount}"></td>
+                  <td>
+                    <span
+                      class="status"
+                      th:classappend="${o.status == 'PAGADA' ? ' status-success' : (o.status == 'PENDIENTE' or o.status == 'CREADA' ? ' status-warning' : (o.status == 'CANCELADA' or o.status == 'REEMBOLSADA' ? ' status-danger' : ' status-neutral'))}"
+                      th:text="${o.status}"
+                    ></span>
+                  </td>
                   <td
-                    th:text="${o.status == 'PAGADA' ? T(pe.imperiogym.service.ReceiptSupport).seriesNumber(o.id) : '-'}"
-                  ></td>
-                  <td th:text="${o.providerId != null ? o.providerId : '-'}"></td>
-                  <td th:text="${'S/ ' + o.amount}"></td>
-                  <td th:text="${o.status}"></td>
-                  <td
+                    class="cell-nowrap"
                     th:text="${o.membershipEnd != null ? #temporals.format(o.membershipEnd,'dd/MM/yyyy') : 'Pendiente'}"
                   ></td>
                 </tr>

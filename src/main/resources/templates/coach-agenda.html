@@ -33,13 +33,14 @@
               </thead>
               <tbody>
                 <tr th:each="s : ${schedules}">
-                  <td th:text="${s.name}"></td>
-                  <td th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
+                  <td><strong th:text="${s.name}"></strong></td>
+                  <td class="cell-nowrap" th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
                   <td
+                    class="cell-nowrap"
                     th:text="${#temporals.format(s.horaInicio,'HH:mm') + ' – ' + #temporals.format(s.horaFin,'HH:mm')}"
                   ></td>
                   <td th:text="${s.room}"></td>
-                  <td th:text="${s.cupoMaximo}"></td>
+                  <td class="cell-nowrap" th:text="${s.cupoMaximo}"></td>
                   <td>
                     <a
                       class="btn btn-secondary"

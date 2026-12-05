@@ -185,19 +185,24 @@
               </thead>
               <tbody>
                 <tr th:each="row : ${rows}" th:with="s=${row.schedule}">
-                  <td th:text="${s.name}"></td>
+                  <td><strong th:text="${s.name}"></strong></td>
                   <td>
                     <span th:text="${s.coach != null ? s.coach.name : 'Sin asignar'}"></span
                     ><br /><small th:text="${s.room}"></small>
                   </td>
-                  <td th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
+                  <td class="cell-nowrap" th:text="${#temporals.format(s.date,'dd/MM/yyyy')}"></td>
                   <td
+                    class="cell-nowrap"
                     th:text="${#temporals.format(s.horaInicio,'HH:mm') + ' – ' + #temporals.format(s.horaFin,'HH:mm')}"
                   ></td>
-                  <td th:text="${row.reserved + ' / ' + s.cupoMaximo}"></td>
-                  <td
-                    th:text="${s.cancelled ? 'Cancelada' : (row.future ? 'Programada' : 'Iniciada / finalizada')}"
-                  ></td>
+                  <td class="cell-nowrap" th:text="${row.reserved + ' / ' + s.cupoMaximo}"></td>
+                  <td>
+                    <span
+                      class="status"
+                      th:classappend="${s.cancelled ? ' status-danger' : (row.future ? ' status-success' : ' status-neutral')}"
+                      th:text="${s.cancelled ? 'Cancelada' : (row.future ? 'Programada' : 'Iniciada / finalizada')}"
+                    ></span>
+                  </td>
                   <td>
                     <div class="table-actions">
                       <a

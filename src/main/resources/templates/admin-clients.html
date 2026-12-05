@@ -40,13 +40,18 @@
               </thead>
               <tbody>
                 <tr th:each="c : ${clients}">
-                  <td th:text="${c.account.name}"></td>
+                  <td><strong th:text="${c.account.name}"></strong></td>
                   <td th:text="${c.account.email}"></td>
                   <td th:text="${c.membership != null ? c.membership.plan.name : 'Sin plan'}"></td>
+                  <td>
+                    <span
+                      class="status"
+                      th:classappend="${c.active ? ' status-success' : (c.membership == null ? ' status-neutral' : (c.membership.status == 'ACTIVA' ? ' status-warning' : ' status-danger'))}"
+                      th:text="${c.active ? 'Activa' : (c.membership == null ? 'Sin membresía' : (c.membership.status == 'ACTIVA' ? 'Vencida o futura' : c.membership.status))}"
+                    ></span>
+                  </td>
                   <td
-                    th:text="${c.active ? 'Activa' : (c.membership == null ? 'Sin membresía' : (c.membership.status == 'ACTIVA' ? 'Vencida o futura' : c.membership.status))}"
-                  ></td>
-                  <td
+                    class="cell-nowrap"
                     th:text="${c.membership != null ? #temporals.format(c.membership.endsOn,'dd/MM/yyyy') : '—'}"
                   ></td>
                 </tr>

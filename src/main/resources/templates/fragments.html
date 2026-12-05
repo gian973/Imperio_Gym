@@ -13,15 +13,44 @@
     <script src="/js/admin.js" type="module"></script>
   </head>
   <body>
-    <header th:fragment="header" class="site-header">
+    <header
+      th:fragment="header"
+      class="site-header"
+      th:classappend="${signedIn ? 'site-header-portal' : ''}"
+    >
       <a class="skip-link" href="#main">Saltar al contenido</a>
       <div class="header-inner">
         <a class="logo" href="/" aria-label="Imperio Gym, inicio"
           ><span class="logo-mark">I</span><span>IMPERIO <b>GYM</b></span></a
         >
-        <nav aria-label="Navegación principal">
-          <a href="/#planes">Planes</a><a href="/#servicios">Servicios</a
-          ><a href="/#sedes">Sedes</a>
+        <nav aria-label="Navegación principal" th:with="p=${currentPath != null ? currentPath : '/'}">
+          <th:block th:if="${!signedIn}">
+            <a href="/#planes">Planes</a><a href="/#servicios">Servicios</a
+            ><a href="/#sedes">Sedes</a>
+          </th:block>
+          <th:block th:if="${signedIn and member.role == 'MEMBER'}">
+            <a href="/cuenta" th:attr="aria-current=${p == '/cuenta' ? 'page' : null}">Mi cuenta</a>
+            <a href="/renovar" th:attr="aria-current=${p == '/renovar' ? 'page' : null}">Renovar</a>
+            <a href="/solicitudes" th:attr="aria-current=${p.startsWith('/solicitudes') ? 'page' : null}">Solicitudes</a>
+            <a href="/preferencias" th:attr="aria-current=${p == '/preferencias' ? 'page' : null}">Preferencias</a>
+            <a href="/clases" th:attr="aria-current=${p.startsWith('/clases') ? 'page' : null}">Clases</a>
+            <a href="/pagos" th:attr="aria-current=${p.startsWith('/pagos') ? 'page' : null}">Mis pagos</a>
+            <a href="/seguridad" th:attr="aria-current=${p == '/seguridad' ? 'page' : null}">Seguridad</a>
+          </th:block>
+          <th:block th:if="${signedIn and member.role == 'ADMIN'}">
+            <a href="/admin" th:attr="aria-current=${(p == '/admin' or p == '/admin/') ? 'page' : null}">Administración</a>
+            <a href="/admin/coaches" th:attr="aria-current=${(p.startsWith('/admin/coaches') or p.startsWith('/gestion/coaches')) ? 'page' : null}">Coaches</a>
+            <a href="/admin/clientes" th:attr="aria-current=${p.startsWith('/admin/clientes') ? 'page' : null}">Clientes</a>
+            <a href="/admin/pagos" th:attr="aria-current=${p.startsWith('/admin/pagos') ? 'page' : null}">Pagos</a>
+            <a href="/gestion/horarios" th:attr="aria-current=${p.startsWith('/gestion/horarios') ? 'page' : null}">Horarios y cupos</a>
+            <a href="/seguridad" th:attr="aria-current=${p == '/seguridad' ? 'page' : null}">Seguridad</a>
+          </th:block>
+          <th:block th:if="${signedIn and member.role == 'COACH'}">
+            <a href="/coach" th:attr="aria-current=${p == '/coach' ? 'page' : null}">Mi agenda</a>
+            <a href="/coach/disponibilidad" th:attr="aria-current=${(p.startsWith('/coach/disponibilidad') or p.startsWith('/gestion/coaches')) ? 'page' : null}">Mi disponibilidad</a>
+            <a href="/gestion/horarios" th:attr="aria-current=${p.startsWith('/gestion/horarios') ? 'page' : null}">Horarios y cupos</a>
+            <a href="/seguridad" th:attr="aria-current=${p == '/seguridad' ? 'page' : null}">Seguridad</a>
+          </th:block>
         </nav>
         <div class="header-actions">
           <button
@@ -53,103 +82,14 @@
               />
             </svg>
           </button>
-          <a th:if="${!signedIn}" class="btn btn-secondary" href="/login">Ingresar</a
-          ><a
-            th:if="${signedIn}"
-            class="btn btn-secondary"
-            href="/continuar"
-            th:text="${member.role == 'MEMBER' ? 'Mi cuenta' : 'Mi panel'}"
-            >Mi cuenta</a
-          >
+          <a th:if="${!signedIn}" class="btn btn-secondary" href="/login">Ingresar</a>
           <form th:if="${signedIn}" th:action="@{/logout}" method="post">
             <button class="btn btn-secondary" type="submit">Salir</button>
           </form>
         </div>
       </div>
     </header>
-    <nav th:fragment="portalNav(active)" class="portal-nav" aria-label="Portal Imperio Gym">
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/cuenta"
-        th:attr="aria-current=${active == 'cuenta' ? 'page' : null}"
-        >Mi cuenta</a
-      >
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/renovar"
-        th:attr="aria-current=${active == 'renovar' ? 'page' : null}"
-        >Renovar</a
-      >
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/solicitudes"
-        th:attr="aria-current=${active == 'solicitudes' ? 'page' : null}"
-        >Solicitudes</a
-      >
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/preferencias"
-        th:attr="aria-current=${active == 'preferencias' ? 'page' : null}"
-        >Preferencias</a
-      >
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/clases"
-        th:attr="aria-current=${active == 'clases' ? 'page' : null}"
-        >Clases con coaches</a
-      >
-      <a
-        th:if="${member.role == 'MEMBER'}"
-        href="/pagos"
-        th:attr="aria-current=${active == 'pagos' ? 'page' : null}"
-        >Mis pagos</a
-      >
-      <a
-        th:if="${member.role == 'ADMIN'}"
-        href="/admin"
-        th:attr="aria-current=${active == 'admin' ? 'page' : null}"
-        >Administración</a
-      >
-      <a
-        th:if="${member.role == 'ADMIN'}"
-        href="/admin/coaches"
-        th:attr="aria-current=${active == 'coaches' ? 'page' : null}"
-        >Coaches</a
-      >
-      <a
-        th:if="${member.role == 'ADMIN'}"
-        href="/admin/clientes"
-        th:attr="aria-current=${active == 'clientes' ? 'page' : null}"
-        >Clientes</a
-      >
-      <a
-        th:if="${member.role == 'ADMIN'}"
-        href="/admin/pagos"
-        th:attr="aria-current=${active == 'pagos' ? 'page' : null}"
-        >Pagos</a
-      >
-      <a
-        th:if="${member.role == 'COACH'}"
-        href="/coach"
-        th:attr="aria-current=${active == 'agenda' ? 'page' : null}"
-        >Mi agenda</a
-      >
-      <a
-        th:if="${member.role == 'COACH'}"
-        href="/coach/disponibilidad"
-        th:attr="aria-current=${active == 'disponibilidad' ? 'page' : null}"
-        >Mi disponibilidad</a
-      >
-      <a
-        th:if="${member.role == 'ADMIN' or member.role == 'COACH'}"
-        href="/gestion/horarios"
-        th:attr="aria-current=${active == 'horarios' ? 'page' : null}"
-        >Horarios y cupos</a
-      >
-      <a href="/seguridad" th:attr="aria-current=${active == 'seguridad' ? 'page' : null}"
-        >Seguridad</a
-      >
-    </nav>
+    <th:block th:fragment="portalNav(active)"></th:block>
     <button
       th:fragment="passwordToggle(target)"
       class="password-toggle"

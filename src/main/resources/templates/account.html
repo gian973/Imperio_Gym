@@ -89,11 +89,12 @@
               <tbody>
                 <tr th:each="intent : ${intents}">
                   <td
+                    class="cell-nowrap"
                     th:text="${#temporals.format(intent.createdAt.atZone(T(java.time.ZoneId).of('America/Lima')),'dd/MM/yyyy HH:mm')}"
                   ></td>
-                  <td th:text="${intent.plan.name}"></td>
+                  <td><strong th:text="${intent.plan.name}"></strong></td>
                   <td th:text="${intent.kind == 'COMPRA' ? 'Compra' : 'Renovación'}"></td>
-                  <td th:text="'S/ ' + ${intent.amount}"></td>
+                  <td class="cell-amount" th:text="'S/ ' + ${intent.amount}"></td>
                   <td><span class="status status-warning">Pendiente de pago</span></td>
                   <td>
                     <form

@@ -1466,3 +1466,199 @@ dialog::backdrop {
     display: none !important;
   }
 }
+
+/* Unified sticky portal navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.site-header-portal {
+  height: auto;
+  min-height: 76px;
+}
+.site-header-portal .header-inner {
+  gap: 18px;
+  padding: 10px 24px;
+}
+.site-header-portal nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.site-header-portal nav::-webkit-scrollbar {
+  display: none;
+}
+.site-header-portal nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.site-header-portal nav a:hover {
+  background: var(--soft);
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+.site-header-portal nav a[aria-current="page"] {
+  background: #fcecec;
+  color: #a51414;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.access-dark .site-header {
+  background: rgba(20, 22, 25, 0.96);
+  border-bottom-color: #2f333a;
+}
+.access-dark .site-header-portal nav a {
+  color: #f4f5f6;
+}
+.access-dark .site-header-portal nav a:hover {
+  background: #23272e;
+  color: #ffaaaa;
+}
+.access-dark .site-header-portal nav a[aria-current="page"] {
+  background: #42181c;
+  color: #ffbbbb;
+}
+@media (max-width: 1080px) {
+  .site-header-portal .header-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 16px;
+  }
+  .site-header-portal nav {
+    display: flex;
+    order: 3;
+    flex-basis: 100%;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Enhanced portal tables & semantic badges */
+.table-wrap {
+  border: 1px solid #d7dbe0;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgba(18, 20, 22, 0.04);
+  overflow-x: auto;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+.table-wrap thead th {
+  background: #181a1f;
+  color: #ffffff;
+  border-top: 0;
+  border-bottom: 3px solid var(--accent);
+  padding: 13px 16px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table-wrap tbody td {
+  padding: 13px 16px;
+  border-top: 1px solid #e7e9ec;
+  vertical-align: middle;
+  color: var(--ink);
+}
+.table-wrap tbody tr:first-child td {
+  border-top: 0;
+}
+.table-wrap tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+.table-wrap tbody tr:hover {
+  background: #fff5f5;
+}
+.cell-nowrap {
+  white-space: nowrap;
+}
+.cell-amount {
+  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cell-code {
+  display: inline-block;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #f3f4f6;
+  border: 1px solid #e2e5e9;
+  color: #1f2937;
+}
+.table-wrap .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-success {
+  background: #e7f5ed;
+  color: #11603a;
+  border: 1px solid #b8e3ca;
+}
+.status-warning {
+  background: #fff4e0;
+  color: #8a4b00;
+  border: 1px solid #f7d8a3;
+}
+.status-danger {
+  background: #fdebec;
+  color: #a51414;
+  border: 1px solid #f6c2c6;
+}
+.status-neutral {
+  background: #eef0f3;
+  color: #3f454c;
+  border: 1px solid #d7dbe0;
+}
+.access-dark .table-wrap {
+  border-color: #2f333a;
+  background: #171a1f;
+}
+.access-dark .table-wrap thead th {
+  background: #0d0f12;
+  border-bottom-color: var(--accent);
+}
+.access-dark .table-wrap tbody td {
+  border-top-color: #2a2e36;
+  color: #f4f5f6;
+}
+.access-dark .table-wrap tbody tr:nth-child(even) {
+  background: #1d2128;
+}
+.access-dark .table-wrap tbody tr:hover {
+  background: #2b1d20;
+}
+.access-dark .cell-code {
+  background: #23272f;
+  border-color: #383e48;
+  color: #e5e7eb;
+}
